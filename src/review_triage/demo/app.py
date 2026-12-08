@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import mimetypes
 from collections.abc import Callable
 from pathlib import Path
 from typing import Protocol
@@ -19,6 +20,7 @@ from review_triage.schemas import ReviewCaseInput, WorkflowState
 
 
 STATIC_DIRECTORY = Path(__file__).with_name("static")
+mimetypes.add_type("image/webp", ".webp")
 MAX_FIELD_LENGTH = 2000
 GITHUB_PAGES_ORIGIN = "https://curious-leila.github.io"
 
