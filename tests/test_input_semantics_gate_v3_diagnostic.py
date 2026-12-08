@@ -200,6 +200,10 @@ class InputSemanticsGateV3DiagnosticTests(unittest.TestCase):
         self.assertEqual(report["status"], "DRY_RUN_READY_NO_API_CALLED")
         self.assertEqual(report["logical_gate_request_count"], 6)
 
+    @unittest.skipUnless(
+        diagnostic.gate_v3.FROZEN_NODE02_RESULTS.exists(),
+        "local frozen day2 formal baseline is not versioned",
+    )
     def test_full_fake_prediction_then_post_hoc_gt_builds_required_case_audit(self) -> None:
         specs = diagnostic.prepare_specs()
         client = GateFake()

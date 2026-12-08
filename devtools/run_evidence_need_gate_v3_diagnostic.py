@@ -184,7 +184,14 @@ def load_development_inputs() -> list[dict[str, Any]]:
     split = json.loads(SPLIT.read_text(encoding="utf-8"))
     candidates = json.loads(CANDIDATES.read_text(encoding="utf-8"))
     metadata = json.loads(SOURCE_METADATA.read_text(encoding="utf-8"))
-    formal = json.loads(FROZEN_NODE02_RESULTS.read_text(encoding="utf-8"))
+    if FROZEN_NODE02_RESULTS.exists():
+        formal = json.loads(FROZEN_NODE02_RESULTS.read_text(encoding="utf-8"))
+    else:
+        # The frozen day2 formal baseline is a local-only engineering artifact
+        # and is intentionally not versioned. Fall back to the already-defined
+        # FROZEN_BASELINE_UNAVAILABLE path so the GT-blind input contract can
+        # still be validated from a clean checkout.
+        formal = {"results": []}
 
     by_candidate = {item["case_id"]: item for item in candidates["candidates"]}
     by_metadata = {item["corpus_id"]: item for item in metadata["cases"]}

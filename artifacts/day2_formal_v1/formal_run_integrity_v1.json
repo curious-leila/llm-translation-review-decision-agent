@@ -1,0 +1,28 @@
+{
+  "artifact_id": "formal_run_integrity_v1",
+  "input_hashes": {
+    "a_contract": "c26da0f12e9df99584ded93754dc99c857a73ac4367421ee5be5d0245636d815",
+    "b_contract": "e1d5ea893dc3654a3c6a24579c81433da023cff0103d5d6ab7f621e53d2aa78b",
+    "b_pre_run_amendment": "6896dbe64c386d0b22977df72fb6eff7e443c2eb633048a714e67f7ee1e8cc79",
+    "candidate_translations": "b839f0e4e1214df5cea951a603bacfacf69587fd55219bca3060099f0678536f",
+    "final_human_gt_xlsx": "4070e6b43caa5fc97a408e347e0f04ac48bbce6bf60437b5431aff5538ce20ef",
+    "frozen_development_split": "c8182882fd95345141170e8c51d2cde9696a04581b559e83fdee78cce3292e9a",
+    "glossary_snapshot": "af103227c69a7741ac1f6b864345a57c4f8fca2502e725ae0d65056b76e101c1",
+    "metric_contract": "5205ab7047b81c08dfeca0b6a04aeee035b37f18bbb7d63276c8073062cbcd3c",
+    "official_docs_snapshot": "5b973fe06f6700473ef81f1e957348307ccbc26bd1a87dea2cc6bbc4cd7c47e5",
+    "primary_agent_eligible_subset": "801f92297a473af10cc979d7b854d2c2ce60d32f4768350436ea0e184e26101b",
+    "runtime_config": "a95c980d4946929e6a6228db8b33c98c188aba42b3384ec23cdb403cac66516d",
+    "tool_availability_manifest": "9544718ca765e7ea55933ce48c193ba4476d4622d2dc60ecc71eeeb57e578ee3",
+    "validated_memory_snapshot": "c290e2758cabb851c27d1869891c27f2314ed4058ecb15b00df747e9626be2c8"
+  },
+  "integrity_sha256_excluding_self": "17c2330159a488b257a8007c967f996a5995f2b85695d3cd10445974b2c3f8fa",
+  "output_hashes": {
+    "formal_agent_eligible_level2_metrics_v1.json": "5a1b9bf6a27c1c4c3eb06b611d1e931cd8b801dadea15636ccd91932f3df96b2",
+    "formal_agent_eligible_trajectories_v1.json": "e4b8bd4f93707a2f53e5f3760557aed1d9e3d5eb2fcef517d3db8ef6cffc39ea",
+    "formal_development_abc.sqlite": "ed6ea5c9f0a505cd33eef2a5fb9b9cfba1a1d5ff78ce73cc22285839d566a045",
+    "formal_development_abc_results_v1.json": "2b7018609c13fad31a00771a4257f2311da71bf5f907b10f29d409b06c2a1df1",
+    "formal_development_level1_metrics_v1.json": "7e35111798517cf46fc3a1f6155f10487c62ed0b19cac6f5ed24f2f48a0daeb4",
+    "formal_run_manifest_v1.json": "00553556c653724599f139a91b67a3190f03bf66be96ed249de86052b069a9db"
+  },
+  "status": "COMPLETED"
+}

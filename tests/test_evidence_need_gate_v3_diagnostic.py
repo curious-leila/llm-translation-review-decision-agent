@@ -79,6 +79,10 @@ class EvidenceNeedGateV3DiagnosticTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "forbidden GT field"):
                     diagnostic.assert_runtime_payload_is_gt_blind({forbidden: "x"})
 
+    @unittest.skipUnless(
+        diagnostic.FROZEN_NODE02_RESULTS.exists(),
+        "local frozen day2 formal baseline is not versioned",
+    )
     def test_gate_runner_uses_v2_and_v3_without_downstream_nodes(self) -> None:
         spec = next(
             item
