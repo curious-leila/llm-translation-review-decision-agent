@@ -18,7 +18,7 @@
 **Required Fidelity Surfaces**
 
 - Fonts and typography: the original 9–11 px monospace marketing text was replaced with Space Grotesk plus Noto Sans SC fallbacks at 10–17 px, while IBM Plex Mono remains limited to actual technical identifiers. Chinese editorial headings retain Noto Serif SC. No proof or microcopy label truncates at tested breakpoints.
-- Spacing and layout rhythm: the proof row now uses four distinct cards with 8–12 px gaps and a small desktop stagger. The control cards use 16 px gaps, 22 px radii, aligned baselines, and stronger section spacing; they stack below 900 px instead of squeezing Chinese copy into narrow columns. The workbench uses a light stage, separated case tabs, layered panel headers, and a shorter desktop viewport to reduce empty space.
+- Spacing and layout rhythm: the proof row now uses four distinct cards with 8–12 px gaps and a small desktop stagger. The control cards use 16 px gaps, 22 px radii, aligned baselines, and stronger section spacing; they stack below 900 px instead of squeezing Chinese copy into narrow columns. The workbench uses a light stage, separated case tabs, and three independently rounded product panels with 10 px gutters instead of one continuous table.
 - Colors and visual tokens: the final direction uses a warm-white hero, cool paper background, low-saturation mint/ivory/blue proof cards, a light workbench frame, neutral control cards with small semantic accents, and a pale mint metric panel. Color supports hierarchy in small areas instead of becoming a large high-saturation backdrop; text remains readable on every surface.
 - Image quality and asset fidelity: the new hero illustration is a project-local 900 x 900 WebP with transparency, 118,832 bytes, correct `image/webp` MIME type, no text, logo, or watermark, and a crisp rendered size up to 380 CSS px. No source logo or required product image was replaced.
 - Copy and content: all user-visible product claims, proof labels, case content, control-plane copy, metrics, and calls to action remain unchanged.
@@ -26,7 +26,7 @@
 **Full-view Comparison Evidence**
 
 - Desktop 1440 x 900: the hero establishes a clear editorial headline on the left and a dedicated visual/CTA anchor on the right. The workbench remains visible immediately below it without a conflicting dark frame.
-- Phone 375 x 812: proof cards become a readable 2 x 2 grid; the illustration, CTA, and headline remain within the page width. `scrollWidth` stays below `innerWidth`; no horizontal overflow.
+- Phone 375 x 812: proof cards become a readable 2 x 2 grid; the primary CTA is ordered before the illustration so it remains visible in the first viewport. `scrollWidth` stays below `innerWidth`; no horizontal overflow.
 - Tablet 768 x 1024: an initial pass exposed a P2 orphaned final title character caused by the two-column hero. The tablet breakpoint was revised to 38 px text, a 357 px copy column, and a 270 px visual column. The final title renders as exactly two balanced lines.
 - Landscape 844 x 390: the decorative illustration is intentionally hidden, the CTA stays visible, and the proof grid remains readable without horizontal overflow.
 
@@ -34,7 +34,7 @@
 
 - Proof row: the reference used one continuous bordered table with tiny monospace values. The implementation uses four softly tinted cards on the warm-white hero, larger optical weights, normal UI type for captions, more padding, rounded corners, and a subtle stagger while preserving the exact four facts.
 - Control microcopy: the reference used 9 px monospace text against large flat card bottoms. The implementation uses 10–11 px semibold UI text with a clearer divider, more breathing room, and stronger hierarchy inside aligned neutral cards.
-- Workbench: the original bordered table was the page's most rigid region, while a later dark console frame conflicted with the light art direction. The final implementation uses a white editorial stage, softly tinted rounded case tabs, circular panel numbers, layered panel headers, larger supporting text, and unchanged functional content.
+- Workbench: the original bordered table was the page's most rigid region, while a later dark console frame conflicted with the light art direction. The final implementation uses a white editorial stage, softly tinted rounded case tabs, circular panel numbers, and three detached product panels with their own surface depth; functional content remains unchanged.
 
 **States and Interactions Verified**
 
@@ -59,6 +59,9 @@
 8. Readability pass: the redundant receipt button and decorative proof indices were removed from view, 9–10 px workbench support text was increased, the control cards stack below 900 px, and anchor spacing was raised so the sticky header no longer obscures section titles.
 9. Contrast pass: all normal-size accent labels were rechecked against their rendered backgrounds and darkened where necessary to meet the 4.5:1 target while preserving the low-saturation visual system.
 10. Touch-target pass: standalone interactive controls now meet the 44 px minimum on phone layouts without adding labels, buttons, or visible copy.
+11. HR-first audit pass: the remaining continuous-table impression was removed by separating the three workbench columns into individual product panels, and the mobile primary action was moved ahead of the illustration so the real-product entry is visible before the first scroll.
+12. Loading and readability pass: the hero WebP is preloaded with dimensions already reserved in markup, and phone proof values/captions were raised to 13/11 px without changing their wording.
+13. First-frame motion pass: hero copy and artwork now begin partially visible with shorter, distance-specific entrance timing, preventing the initial washed-out frame while preserving the editorial reveal and reduced-motion fallback.
 
 **Implementation Checklist**
 
