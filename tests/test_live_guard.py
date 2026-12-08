@@ -4,7 +4,7 @@ import unittest
 
 from fastapi import HTTPException
 
-from review_triage.demo.live import SingleUseLiveProcessor
+from review_triage.demo.live_usage import SingleUseLiveProcessor
 
 
 class _FakeService:

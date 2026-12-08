@@ -7,12 +7,10 @@ mode; this module is the sole opt-in and writes only to an ignored runtime DB.
 from __future__ import annotations
 
 from pathlib import Path
-from threading import Lock
 from uuid import uuid4
 
-from fastapi import HTTPException
-
 from review_triage.demo.app import create_app
+from review_triage.demo.live_usage import SingleUseLiveProcessor
 from review_triage.demo_evidence_pack_v1 import load_demo_evidence_pack_v1
 from review_triage.demo_evidence_retrieval_v2 import DemoEvidenceRetrievalV2
 from review_triage.evidence import EvidenceActionSelector, EvidenceCandidateAssessor
@@ -24,8 +22,6 @@ from review_triage.providers.deepseek import DeepSeekProvider
 from review_triage.schemas import (
     EvidenceAction,
     EvidenceToolResult,
-    ReviewCaseInput,
-    WorkflowState,
 )
 from review_triage.service import ReviewTriageService
 from review_triage.term_anchor import DemoTermAnchorResolverV1
@@ -75,42 +71,6 @@ def build_demo_v1_workflow(
         term_anchor_resolver=DemoTermAnchorResolverV1.from_pack(pack),
         available_evidence_actions=(EvidenceAction.SEARCH_OFFICIAL_DOCS,),
     )
-
-
-class SingleUseLiveProcessor:
-    """Server-side usage cap for live-case executions per process.
-
-    ``max_uses=None`` disables the cap; the public demo deployment relies on
-    the per-IP rate limiter instead of a process-wide one-shot guard.
-    """
-
-    def __init__(
-        self, service: ReviewTriageService, max_uses: int | None = 1
-    ) -> None:
-        self.service = service
-        self._lock = Lock()
-        self._uses = 0
-        self._max_uses = max_uses
-
-    def process_case(
-        self,
-        *,
-        eval_run_id: str,
-        raw_input: ReviewCaseInput,
-        run_mode: str = "DEVELOPMENT",
-    ) -> WorkflowState:
-        with self._lock:
-            if self._max_uses is not None and self._uses >= self._max_uses:
-                raise HTTPException(
-                    status_code=409,
-                    detail="This live server has reached its case cap.",
-                )
-            self._uses += 1
-        return self.service.process_case(
-            eval_run_id=eval_run_id,
-            raw_input=raw_input,
-            run_mode=run_mode,
-        )
 
 
 RUNTIME_DATABASE.parent.mkdir(parents=True, exist_ok=True)
