@@ -368,7 +368,7 @@ class DemoStaticPresentationTests(unittest.TestCase):
         app = (self.static_root / "app.js").read_text(encoding="utf-8")
         styles = (self.static_root / "styles.css").read_text(encoding="utf-8")
 
-        self.assertIn("<title>面向大模型译文的审校决策Agent</title>", index)
+        self.assertIn("<title>Review Decision Agent｜AI 产品作品</title>", index)
         self.assertIn("Noto+Serif+SC", index)
         self.assertIn('--font-serif:"Noto Serif SC"', styles)
         self.assertNotRegex(styles, r"font-weight:(650|730|750|800|850)")

@@ -1,4 +1,3 @@
-// Keep the GitHub Pages workflow on the verified frontend revision.
 const API_BASE_URL = ["127.0.0.1", "localhost"].includes(window.location.hostname)
   ? window.location.origin
   : "https://llm-translation-review-decision-agent.onrender.com";
