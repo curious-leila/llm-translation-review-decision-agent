@@ -472,6 +472,14 @@ class DemoStaticPresentationTests(unittest.TestCase):
         self.assertIn('getDecisionReceipt', app)
         self.assertIn('setText("#result-mode-badge", isLive ? "LIVE" : "FROZEN")', app)
         self.assertIn('mode: "LIVE"', app)
+        self.assertIn(
+            '<button id="receipt-button" class="receipt-button" type="button" disabled>查看决策凭证</button>',
+            index,
+        )
+        self.assertIn('id="reliability-toggle"', index)
+        self.assertIn('id="reliability-content"', index)
+        self.assertIn("const reliabilityMatrix =", app)
+        self.assertIn("reliabilityToggle.addEventListener", app)
 
     def test_verified_replays_expose_business_ids_without_mutating_case_ids(self) -> None:
         expected = {

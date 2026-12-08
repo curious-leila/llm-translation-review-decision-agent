@@ -31,6 +31,21 @@ const routeLabels = {
   SAMPLE_POOL: "抽样复核",
   HUMAN_REQUIRED: "人工复核",
 };
+const riskLabels = { HIGH: "高", MEDIUM: "中", LOW: "低" };
+// Mirrors RELIABILITY_POLICY_EN_ZH_V1 in src/review_triage/policy.py.
+const reliabilityMatrix = {
+  TERMINOLOGY: { HIGH: "HUMAN_VERIFY", MEDIUM: "AUTO_TRUST", LOW: "AUTO_TRUST" },
+  ACCURACY: { HIGH: "SAMPLE_AUDIT", MEDIUM: "AUTO_TRUST", LOW: "AUTO_TRUST" },
+  LOCALE: { HIGH: "AUTO_TRUST", MEDIUM: "SAMPLE_AUDIT", LOW: "AUTO_TRUST" },
+  AUDIENCE: { HIGH: "AUTO_TRUST", MEDIUM: "AUTO_TRUST", LOW: "AUTO_TRUST" },
+};
+const overrideReasonLabels = {
+  TERMINOLOGY_EVIDENCE_INSUFFICIENT: "术语证据不足 · 安全升级为人工确认",
+  TERMINOLOGY_EVIDENCE_CONFLICT: "术语证据冲突 · 安全升级为人工确认",
+  ACCURACY_UNRESOLVED_EXTERNAL_SUPPORT: "准确性依赖尚未解决的外部事实",
+  LOCALE_UNRESOLVED_EXTERNAL_SUPPORT: "本地化依赖尚未解决的外部事实",
+  AUDIENCE_UNRESOLVED_EXTERNAL_SUPPORT: "受众判断依赖尚未解决的外部事实",
+};
 const stepStatusLabels = {
   COMPLETE: "完成",
   SKIPPED: "跳过",
@@ -49,6 +64,8 @@ const mobileCaseLabel = document.querySelector("#mobile-case-label");
 const trajectoryList = document.querySelector("#trajectory-list");
 const evidenceList = document.querySelector("#evidence-list");
 const reliabilityList = document.querySelector("#reliability-list");
+const reliabilityToggle = document.querySelector("#reliability-toggle");
+const reliabilityContent = document.querySelector("#reliability-content");
 const dialog = document.querySelector("#live-review-dialog");
 const form = document.querySelector("#review-form");
 const reviewProgress = document.querySelector("#review-progress");
@@ -80,6 +97,12 @@ mobileCasePicker.addEventListener("click", () => {
 });
 
 mobileCaseLayout.addEventListener("change", () => setMobileCasePicker(false));
+
+reliabilityToggle.addEventListener("click", () => {
+  const expanded = reliabilityToggle.getAttribute("aria-expanded") === "true";
+  reliabilityToggle.setAttribute("aria-expanded", String(!expanded));
+  reliabilityContent.hidden = expanded;
+});
 
 function setMobileMenu(open, { restoreFocus = false } = {}) {
   siteHeader.classList.toggle("is-menu-open", open);
@@ -220,21 +243,55 @@ function renderEvidence(trajectory) {
 
 function renderReliability(trajectory) {
   reliabilityList.replaceChildren();
+  const decisions = trajectory.reliability_decisions || [];
+  const dimensions = trajectory.dimensions || [];
   const decisionByDimension = new Map(
-    trajectory.reliability_decisions.map((item) => [item.dimension, item]),
+    decisions.map((item) => [item.dimension, item]),
   );
-  trajectory.dimensions.forEach((dimension) => {
-    const row = make("div", "reliability-row");
+  const blocking = new Set(trajectory.final_route?.blocking_dimensions || []);
+
+  const matrix = make("div", "reliability-matrix");
+  matrix.append(
+    make("p", "reliability-matrix-head", "冻结可靠性矩阵 · 维度 × 案例风险（高亮 = 本案例命中）"),
+  );
+  for (const dimension of Object.keys(reliabilityMatrix)) {
+    for (const risk of ["HIGH", "MEDIUM", "LOW"]) {
+      const cell = make("div", "matrix-cell");
+      const isCurrent = decisions.some(
+        (item) => item.dimension === dimension && item.policy_cell === `${dimension}×${risk}`,
+      );
+      if (isCurrent) cell.classList.add("is-current");
+      cell.append(
+        make("span", "", verificationLabels[reliabilityMatrix[dimension][risk]] || "待确认"),
+        make("small", "", `${dimensionLabels[dimension] || dimension} × ${riskLabels[risk]}风险`),
+      );
+      matrix.append(cell);
+    }
+  }
+  reliabilityList.append(matrix);
+
+  dimensions.forEach((dimension) => {
     const decision = decisionByDimension.get(dimension.dimension);
-    const label = `${dimensionLabels[dimension.dimension] || dimension.dimension} · ${severityLabels[dimension.severity] || dimension.severity}`;
+    const severity = severityLabels[dimension.severity] || dimension.severity;
+    const row = make("div", "reliability-row");
     row.append(
-      make("span", "", label),
+      make("span", "", `${dimensionLabels[dimension.dimension] || dimension.dimension} · ${severity}`),
+      make("span", "", decision?.policy_cell ? decision.policy_cell.replace("×", " × ") : "策略格待确认"),
       make("strong", "", verificationLabels[decision?.verification_route] || "待确认"),
     );
+    let why = "命中冻结策略的额外验证条件。";
+    if (blocking.has(dimension.dimension)) {
+      why = `四维审校为${severity}，属于阻断级问题；自动信任授权不豁免阻断，必须人工复核。`;
+    } else if (decision?.override_reason) {
+      why = overrideReasonLabels[decision.override_reason] || decision.override_reason;
+    } else if (decision?.verification_route === "AUTO_TRUST") {
+      why = "该维度 × 当前风险组合在冻结策略中可自动信任。";
+    }
+    row.append(make("span", "reliability-why", why));
     reliabilityList.append(row);
   });
-  if (!trajectory.dimensions.length) {
-    reliabilityList.append(make("p", "", "本轮未返回四维审校结果。"));
+  if (!dimensions.length) {
+    reliabilityList.append(make("p", "reliability-empty", "本轮未返回四维审校结果。"));
   }
 }
 

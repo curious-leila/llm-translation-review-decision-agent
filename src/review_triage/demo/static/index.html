@@ -67,7 +67,7 @@
         </div>
         <div class="workbench-actions">
           <p class="truth-note">真实运行回放 · 点击切换案例</p>
-          <button id="receipt-button" class="receipt-button" type="button" disabled hidden>查看决策凭证</button>
+          <button id="receipt-button" class="receipt-button" type="button" disabled>查看决策凭证</button>
         </div>
       </div>
 
@@ -160,10 +160,15 @@
               <ul id="evidence-list" class="evidence-list"></ul>
             </section>
 
-            <details class="reliability-details">
-              <summary>查看可靠性授权与四维结果</summary>
-              <div id="reliability-list" class="reliability-list"></div>
-            </details>
+            <section class="reliability-details">
+              <button id="reliability-toggle" class="reliability-toggle" type="button" aria-expanded="false" aria-controls="reliability-content">
+                <span>查看可靠性授权与四维结果</span>
+                <span class="reliability-chevron" aria-hidden="true"></span>
+              </button>
+              <div id="reliability-content" class="reliability-content" hidden>
+                <div id="reliability-list" class="reliability-list"></div>
+              </div>
+            </section>
           </div>
           <footer class="panel-footer outcome-footer">
             <span>模型不能给自己发通行证</span>

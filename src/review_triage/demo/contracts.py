@@ -256,11 +256,22 @@ def _candidate_count(tool_call: ReviewToolCallDTO) -> int | None:
     return int(match.group(1)) if match else None
 
 
+_BLOCKING_SEVERITIES = {"Major", "Critical"}
+
+
+def _severity_label_zh(severity: str) -> str:
+    if severity in _BLOCKING_SEVERITIES:
+        return f"{severity}（阻断级）"
+    return severity
+
+
 def _quality_summary(dimensions: list[ReviewDimensionDTO]) -> str:
     if not dimensions:
         return "本轮没有可展示的四维审校结果。"
     issue_dimensions = [
-        item.dimension.value for item in dimensions if item.severity != "Neutral"
+        f"{item.dimension.value}（{_severity_label_zh(item.severity)}）"
+        for item in dimensions
+        if item.severity != "Neutral"
     ]
     if not issue_dimensions:
         return "已完成术语、准确性、本地化与受众四维审校，四项均无阻断问题。"
@@ -280,13 +291,31 @@ def _reliability_summary(items: list[ReviewReliabilityDTO]) -> str:
     return " · ".join(parts) + "。"
 
 
-def _route_summary(route: ReviewRouteDTO) -> str:
+def _route_summary(
+    route: ReviewRouteDTO, dimensions: list[ReviewDimensionDTO]
+) -> str:
     label = TRAJECTORY_ROUTE_LABELS_ZH[route.code]
-    dimensions = route.triggering_dimensions
+    triggering = route.triggering_dimensions
     if route.code == FinalPolicyRoute.AUTO_PASS:
         return "四个维度均满足非阻断与自动信任条件，本案例自动通过。"
-    if dimensions:
-        return "、".join(item.value for item in dimensions) + f"触发最严格路径，本案例进入{label}。"
+    if route.code == FinalPolicyRoute.SAMPLE_POOL and triggering:
+        return "、".join(item.value for item in triggering) + f"触发最严格路径，本案例进入{label}。"
+    if route.code == FinalPolicyRoute.HUMAN_REQUIRED and triggering:
+        severity_by_dimension = {item.dimension: item.severity for item in dimensions}
+        blocking = set(route.blocking_dimensions)
+        reasons = []
+        for dimension in triggering:
+            if dimension in blocking:
+                severity = severity_by_dimension.get(dimension)
+                if severity:
+                    reasons.append(
+                        f"{dimension.value} 为 {severity}（阻断级）问题"
+                    )
+                else:
+                    reasons.append(f"{dimension.value} 为阻断级问题")
+            else:
+                reasons.append(f"{dimension.value}需人工验证")
+        return "；".join(reasons) + f"，触发最严格路径，本案例进入{label}。"
     return f"后端既定路由规则将本案例送入{label}。"
 
 
@@ -448,7 +477,7 @@ def build_review_agent_trajectory(
         )
     if result.final_route:
         route_title = TRAJECTORY_ROUTE_LABELS_ZH[result.final_route.code]
-        route_summary = _route_summary(result.final_route)
+        route_summary = _route_summary(result.final_route, result.dimensions)
         if (
             evidence_status == "INSUFFICIENT"
             and result.final_route.code == FinalPolicyRoute.HUMAN_REQUIRED
