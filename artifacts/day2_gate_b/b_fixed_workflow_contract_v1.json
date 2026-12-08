@@ -1,0 +1,23 @@
+{
+  "artifact_id": "b_fixed_workflow_contract_v1",
+  "status": "FROZEN_AND_RUNNABLE",
+  "frozen_on": "2026-08-16",
+  "scope": "B semantics and minimal runner. Formal A/B/C execution, tuning, Holdout, and Human GT/XLSX changes remain unauthorized.",
+  "baseline": {"name": "B", "definition": "Strong Fixed Evidence Workflow", "primary_agenticity_comparison": "B vs C"},
+  "shared_bc": ["four dimension evaluators", "Post-Eval Control", "EvidenceTools", "Evidence Assessor", "Reliability Policy", "maximum-intervention aggregation", "sample_audit_v1", "max_tool_calls=4", "comparative runtime config", "frozen evidence snapshots"],
+  "scope_guard": {"evidence_dimension": "TERMINOLOGY only", "accuracy_locale_audience": "unresolved support remains HUMAN_VERIFY", "no": ["open web", "new source/tool", "LLM query planner", "Agent loop", "feedback-dependent replanning"]},
+  "fixed_sequence": [
+    {"slot": 1, "action": "SEARCH_OFFICIAL_DOCS", "tool_name": "search_official_docs", "query": "official_q1"},
+    {"slot": 2, "action": "SEARCH_GLOSSARY", "tool_name": "search_glossary", "query": "glossary_key"},
+    {"slot": 3, "action": "SEARCH_MEMORY", "tool_name": "search_case_memory", "query": "memory_key"},
+    {"slot": 4, "action": "SEARCH_OFFICIAL_DOCS", "tool_name": "search_official_docs", "query": "official_q2"}
+  ],
+  "query_plan": {"precomputed_before_first_result": true, "source_key": "collapse-whitespace(TerminologyControlDecision.term_candidate)", "candidate_key": "collapse-whitespace(frozen translation_text); no structured target span exists", "official_q1": "{brand_or_domain} {source_key} {target_locale}", "glossary_key": "{source_key}", "memory_key": "{brand_or_domain} {source_key} {candidate_key}", "official_q2": "{brand_or_domain} {source_key} {candidate_key} {target_locale}", "feedback_forbidden": ["MISS", "HIT", "INSUFFICIENT", "CONFLICT", "snippets", "previous results"]},
+  "early_stop": "Shared sufficient and non-conflicting verified evidence -> STOP_SUFFICIENT; conflict remains immediate ABSTAIN; otherwise only next fixed slot.",
+  "budget": {"max_tool_calls": 4, "counted": ["SEARCH_OFFICIAL_DOCS", "SEARCH_GLOSSARY", "SEARCH_MEMORY"], "not_counted": ["STOP_SUFFICIENT", "ABSTAIN", "provider/transport retry"]},
+  "resource_snapshot": "artifacts/day2_gate_b/evaluation_evidence_snapshots_v1.json",
+  "provider_config_artifact": "artifacts/day2_gate_b/comparative_runtime_config_v1.json",
+  "implementation_binding": {"runner": "review_triage.day2_baselines.FixedWorkflowBaselineRunner", "selector": "review_triage.day2_baselines.FixedEvidenceActionSelector", "C_factory": "review_triage.day2_baselines.build_comparative_c_workflow"},
+  "open_04_status": "CLOSED — B has a deterministic precomputed query plan and shared snapshot/routing bindings.",
+  "open_evaluation_decisions": []
+}

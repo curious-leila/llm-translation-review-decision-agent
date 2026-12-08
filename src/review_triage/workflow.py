@@ -17,6 +17,7 @@ from review_triage.errors import (
     PolicyConfigurationError,
     ReviewTriageError,
 )
+from review_triage.day2_instrumentation import build_day2_run_metrics
 from review_triage.llm import (
     StructuredLLM,
     _provider_failure_code,
@@ -146,6 +147,34 @@ class ReviewTriageWorkflow:
         if callable(metadata):
             metadata = metadata()
         return dict(metadata) if isinstance(metadata, dict) else {}
+
+    def _save_completed_run_metrics(
+        self,
+        *,
+        eval_run_id: str,
+        case: ReviewCase,
+        route: RouteDecision,
+        evaluations: list[DimensionEvaluation],
+        evidence: TerminologyEvidenceState | None,
+    ) -> None:
+        """Persist the comparable run receipt for every completed branch.
+
+        The Day 2 table is also useful as a compact, append-only observability
+        record for normal C-Agent runs.  Keeping the write here ensures direct
+        runs and shared pre-evidence branches have identical measurement
+        semantics.
+        """
+
+        self.repository.save_day2_run_metrics(
+            build_day2_run_metrics(
+                baseline_id=self.baseline_id,
+                eval_run_id=eval_run_id,
+                case_id=case.case_id,
+                route=route,
+                evaluations=evaluations,
+                evidence=evidence,
+            )
+        )
 
     def _build_graph(self):
         builder = StateGraph(GraphState)
@@ -687,6 +716,13 @@ class ReviewTriageWorkflow:
             terminology_evidence=state.get("terminology_evidence"), reliability_decisions=state["reliability_decisions"],
             route_decision=state["route_decision"],
         )
+        self._save_completed_run_metrics(
+            eval_run_id=eval_run_id,
+            case=state["review_case"],
+            route=state["route_decision"],
+            evaluations=state["dimension_evaluations"],
+            evidence=state.get("terminology_evidence"),
+        )
         return result
 
     def run(
@@ -769,6 +805,14 @@ class ReviewTriageWorkflow:
             reliability_decisions=final.get("reliability_decisions", []),
             route_decision=final.get("route_decision"),
         )
+        if result.review_case is not None and result.route_decision is not None:
+            self._save_completed_run_metrics(
+                eval_run_id=eval_run_id,
+                case=result.review_case,
+                route=result.route_decision,
+                evaluations=result.dimension_evaluations,
+                evidence=result.terminology_evidence,
+            )
         return result
 
 

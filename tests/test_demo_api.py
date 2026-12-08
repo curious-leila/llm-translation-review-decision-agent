@@ -84,6 +84,24 @@ class StubService:
 
 
 class DemoAPITests(unittest.TestCase):
+    def test_health_exposes_safe_capabilities_and_security_headers(self) -> None:
+        service = StubService(routed_state())
+        client = TestClient(
+            create_app(service_provider=lambda: service, runtime_mode="test")
+        )
+
+        response = client.get("/api/health", headers={"X-Request-ID": "trace-1"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["runtime_mode"], "test")
+        self.assertTrue(
+            response.json()["capabilities"]["human_validated_case_memory"]
+        )
+        self.assertEqual(response.headers["x-request-id"], "trace-1")
+        self.assertEqual(response.headers["cache-control"], "no-store")
+        self.assertEqual(response.headers["x-content-type-options"], "nosniff")
+        self.assertIn("frame-ancestors 'none'", response.headers["content-security-policy"])
+
     def test_github_pages_origin_can_preflight_live_review(self) -> None:
         service = StubService(routed_state())
         client = TestClient(create_app(service_provider=lambda: service))

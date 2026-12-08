@@ -128,6 +128,7 @@ app = create_app(
     service_provider=lambda: processor,
     eval_run_id_factory=lambda: f"{RUN_PREFIX}-{uuid4()}",
     shutdown_callback=lambda: (provider.close(), repository.close()),
+    runtime_mode="live",
 )
 app.state.live_provider = provider
 app.state.runtime_database = RUNTIME_DATABASE

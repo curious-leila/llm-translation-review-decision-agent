@@ -1,0 +1,25 @@
+{
+  "artifact_id": "primary_agent_eligible_materialization_candidate_v1",
+  "status": "PRE_RUN_FREEZE_CANDIDATE_NOT_FROZEN",
+  "hash_intentionally_omitted": true,
+  "source_of_truth": "artifacts/day2_gate_a/dev_human_ground_truth_blind_v2.xlsx",
+  "frozen_development_split": "artifacts/day2_gate_a/day2_source_cluster_split_proposal_v2.json",
+  "primary_agent_eligible_rule": "Human GT external_support_required_terminology == TRUE",
+  "eligible_case_count": 5,
+  "cases": [
+    {"case_id": "MKT-007", "development_cohort": "DEVELOPMENT_NATURALISTIC", "human_final_disposition": "EDIT_REQUIRED", "terminology_evidence_verdict": "REJECTED"},
+    {"case_id": "CS-010", "development_cohort": "DEVELOPMENT_NATURALISTIC", "human_final_disposition": "EDIT_REQUIRED", "terminology_evidence_verdict": "REJECTED"},
+    {"case_id": "UI-006", "development_cohort": "DEVELOPMENT_NATURALISTIC", "human_final_disposition": "EDIT_REQUIRED", "terminology_evidence_verdict": "REJECTED"},
+    {"case_id": "MKT-020", "development_cohort": "DEVELOPMENT_AGENT_CHALLENGE", "human_final_disposition": "APPROVE_AS_IS", "terminology_evidence_verdict": "ACCEPTED"},
+    {"case_id": "CS-011", "development_cohort": "DEVELOPMENT_AGENT_CHALLENGE", "human_final_disposition": "APPROVE_AS_IS", "terminology_evidence_verdict": "ACCEPTED"}
+  ],
+  "human_terminology_evidence_verdict_distribution": {"ACCEPTED": 2, "REJECTED": 3, "INSUFFICIENT": 0},
+  "validations": {
+    "all_listed_cases_have_external_support_required_terminology_true": true,
+    "all_xlsx_cases_with_external_support_required_terminology_true_are_listed": true,
+    "holdout_case_count": 0,
+    "reserve_case_count": 0,
+    "development_case_count": 5,
+    "human_gt_xlsx_modified": false
+  }
+}

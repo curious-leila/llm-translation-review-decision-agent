@@ -1,0 +1,9 @@
+{
+  "artifact_id": "validated_memory_snapshot_v2",
+  "status": "FROZEN_EMPTY_UNAVAILABLE",
+  "frozen_on": "2026-08-16",
+  "purpose": "Validated case memory is intentionally empty. No Development candidate, Human GT, or current evaluation material was admitted. Runtime memory search is unavailable and has no hit-rate denominator.",
+  "candidates": [],
+  "canonical_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "snapshot_sha256_excluding_self": "c290e2758cabb851c27d1869891c27f2314ed4058ecb15b00df747e9626be2c8"
+}

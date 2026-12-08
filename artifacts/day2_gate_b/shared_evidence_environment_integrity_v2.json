@@ -1,0 +1,21 @@
+{
+  "artifact_id": "shared_evidence_environment_integrity_v2",
+  "status": "FROZEN_PRE_RUN_REPAIR",
+  "frozen_on": "2026-08-16",
+  "provenance_summary": {
+    "acquisition_inputs": "Frozen Development source metadata/content only; no Human GT, candidate translations, A/B/C outcomes, or primary-subset membership were read to acquire the corpus.",
+    "network_scope": "One-time acquisition only. Formal B/C runtime is local-only and cannot use network retrieval.",
+    "documents": {"official_docs": 6, "glossary": 0, "validated_memory": 0},
+    "runtime_tool_availability": ["SEARCH_OFFICIAL_DOCS"],
+    "memory_metric_note": "Memory has zero available search opportunities; any memory hit-rate denominator is N/A."
+  },
+  "hashes": {
+    "official_docs_snapshot_v2": "5b973fe06f6700473ef81f1e957348307ccbc26bd1a87dea2cc6bbc4cd7c47e5",
+    "glossary_snapshot_v2": "af103227c69a7741ac1f6b864345a57c4f8fca2502e725ae0d65056b76e101c1",
+    "validated_memory_snapshot_v2": "c290e2758cabb851c27d1869891c27f2314ed4058ecb15b00df747e9626be2c8",
+    "shared_evidence_environment_v2": "058d585d22801e93fd495119e6243c9643876fe4ec3f5376f90448d699b0a62f",
+    "tool_availability_manifest_v2": "9544718ca765e7ea55933ce48c193ba4476d4622d2dc60ecc71eeeb57e578ee3",
+    "b_fixed_workflow_pre_run_amendment_v2": "6896dbe64c386d0b22977df72fb6eff7e443c2eb633048a714e67f7ee1e8cc79"
+  },
+  "integrity_sha256_excluding_self": "fe977e87427fd69c70763bcaa824b1d286d3319e920b77aba61b7afafcd142fd"
+}

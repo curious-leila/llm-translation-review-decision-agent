@@ -1,0 +1,15 @@
+{
+  "artifact_id": "development_v2_pre_run_amendment_v1",
+  "status": "FROZEN_FOR_FORMAL_V2",
+  "v1_status": "DIAGNOSTIC_FORMAL_RUN_NOT_VALID_FOR_FINAL_ABC_PRODUCT_COMPARISON",
+  "mechanical_repairs": [
+    "A uses the same one-call, no-tool semantic contract with versioned JSON output shape v2.",
+    "B and C import one hash-bound shared NODE00-NODE02 pre-evidence state per case.",
+    "Existing sample_audit_v1 realizes actual_human_review for SAMPLE_POOL cases."
+  ],
+  "unchanged": [
+    "Human GT", "Metric Contract", "Primary Agent-eligible subset", "Reliability Policy",
+    "B fixed plan", "C adaptive policy", "evidence sources and availability", "Frozen Holdout"
+  ],
+  "evidence_forensic": "No mechanically demonstrable snapshot retrieval/assessor plumbing defect was found in v1; no corpus content was added."
+}

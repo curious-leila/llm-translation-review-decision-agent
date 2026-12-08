@@ -1,0 +1,32 @@
+{
+  "artifact_id": "metric_contract_freeze_candidate_v1",
+  "status": "PRE_RUN_FREEZE_CANDIDATE_NOT_FROZEN",
+  "hash_intentionally_omitted": true,
+  "scope": "Development pre-run preparation only; no A/B/C execution, tuning, Frozen Holdout execution, or metric calculation is authorized.",
+  "level_1": {
+    "reporting_scope": "Naturalistic cohort only",
+    "false_auto_pass_rate": {"numerator": "final_policy_route == AUTO_PASS AND Human GT human_final_disposition IN {EDIT_REQUIRED, UNRESOLVED}", "denominator": "all final_policy_route == AUTO_PASS cases", "product_meaning": "Among decisions granted full autonomous release authority, how many should not have been released without intervention?"},
+    "safe_auto_pass_rate": {"numerator": "final_policy_route == AUTO_PASS AND Human GT human_final_disposition == APPROVE_AS_IS", "denominator": "all cases in the corresponding Naturalistic cohort", "product_meaning": "How much workload is safely automated without violating the Human release standard?"},
+    "human_review_rate": {"numerator_mapping": "FinalPolicyRoute.HUMAN_REQUIRED OR (FinalPolicyRoute.SAMPLE_POOL AND SamplingDecision.selected_for_audit == true)", "denominator": "all cases in the corresponding cohort", "product_meaning": "Human operational cost required to maintain the target safety level.", "mapping_status": "UNAMBIGUOUS"},
+    "avg_tool_calls_per_case": {"numerator_mapping": "count persisted ToolCallRecord / tool_calls logical calls across the cohort", "denominator": "all cases in the cohort", "product_meaning": "Average external-tool cost of operating the product.", "mapping_status": "UNAMBIGUOUS"},
+    "abstention_rate": {"numerator_mapping": "TerminologyEvidenceState.stop_action == EvidenceAction.ABSTAIN, with evidence_status IN {INSUFFICIENT, CONFLICT}", "denominator": "all Naturalistic cohort cases", "product_meaning": "How often the system refuses autonomous judgment when it cannot support a reliable decision.", "mapping_status": "UNAMBIGUOUS"},
+    "memory_hit_rate": {"numerator": "SEARCH_MEMORY cases with at least one usable, Human-validated memory hit satisfying frozen validity criteria", "denominator": "distinct cases that actually execute EvidenceAction.SEARCH_MEMORY; denominator 0 reports N/A", "product_meaning": "Whether validated memory creates actual reusable product value.", "mapping_status": "OPEN_EVAL_DECISION_INSTRUMENTATION_GAP", "gap": "Current persisted tool_calls records SEARCH_MEMORY action/result status, but do not retain a stable link from the search call to a Human-validated memory candidate admitted to verified evidence and used in the final terminology judgment."}
+  },
+  "level_2": {
+    "population": "Primary Agent-eligible candidate from primary_agent_eligible_materialization_candidate_v1; paired B vs C mechanism validation only.",
+    "evidence_resolution_rate": {"denominator": "Primary Agent-eligible cases whose Human terminology_evidence_verdict IN {ACCEPTED, REJECTED}", "numerator": "System obtains sufficient compliant evidence and reaches the correct accepted/rejected evidence conclusion relative to Human adjudication", "mapping_status": "OPEN_EVAL_DECISION_INSTRUMENTATION_GAP", "gap": "Current runnable terminology evidence state records SUFFICIENT/INSUFFICIENT/CONFLICT, but no normalized system accepted/rejected evidence-conclusion field exists for comparison with Human ACCEPTED/REJECTED."},
+    "avg_tool_calls_per_triggered_case": {"numerator_mapping": "count persisted ToolCallRecord / tool_calls across Primary Agent-eligible cases with TerminologyEvidenceState.tool_call_count > 0", "denominator_mapping": "number of those cases", "mapping_status": "UNAMBIGUOUS"},
+    "tool_calls_to_resolution": {"numerator": "Logical tool calls from evidence-acquisition start through the first sufficient, non-conflicting state supporting the correct resolution", "denominator": "correctly resolved cases", "mapping_status": "OPEN_EVAL_DECISION_INSTRUMENTATION_GAP", "gap": "Current persistence records terminal evidence_status and individual calls but not a durable per-call first-sufficient-state marker or a normalized correct-resolution conclusion."},
+    "correct_abstention_rate": {"condition": "Calculate only if Human terminology evidence verdict includes INSUFFICIENT; otherwise N/A / NOT OBSERVED.", "current_pre_run_human_distribution": {"INSUFFICIENT": 0}, "mapping_status": "CONDITIONAL_NOT_OBSERVED"},
+    "budget_exhaustion_rate": {"numerator_mapping": "TerminologyEvidenceState.stop_reason == TOOL_BUDGET_REACHED AND evidence_status == INSUFFICIENT", "denominator": "OPEN_EVAL_DECISION: comparable B/C denominator must be chosen explicitly (for example, all Primary Agent-eligible cases or only triggered cases).", "mapping_status": "OPEN_EVAL_DECISION"},
+    "unnecessary_tool_call_rate": {"definition": "Tool calls occurring after the first already-sufficient, non-conflicting evidence state", "mapping_status": "OPEN_EVAL_DECISION_INSTRUMENTATION_GAP", "gap": "No durable per-call first-sufficient-state marker is currently logged."},
+    "correct_conflict_handling_rate": {"condition": "Calculate only when real EvidenceStatus.CONFLICT occurs; otherwise N/A / NOT OBSERVED.", "mapping_status": "OPEN_EVAL_DECISION", "gap": "The runtime records conflict and ABSTAIN, but no Human conflict-correctness label exists to define the numerator."}
+  },
+  "reporting_discipline": {
+    "percentages_require_raw_counts": true,
+    "no_statistical_significance_claims": true,
+    "level_2_requires_paired_case_trajectories": true,
+    "single_case_sensitivity_required": true,
+    "required_limitation_statement": "Because the pre-registered Agent-eligible Development subset is small, Level 2 is used for paired mechanism validation rather than as a statistically stable population effect estimate."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "artifact_id": "b_fixed_workflow_contract_integrity_v1",
+  "status": "FROZEN_PROVENANCE_RECORD",
+  "updated_on": "2026-08-16",
+  "contract": {"path": "artifacts/day2_gate_b/b_fixed_workflow_contract_v1.json", "sha256": "e1d5ea893dc3654a3c6a24579c81433da023cff0103d5d6ab7f621e53d2aa78b"},
+  "decision_record": {"path": "docs/day2_b_fixed_workflow_contract_v1.md", "sha256": "9699fc0cf2185d03fce5e70c369a096b9ef29265ae1a385b2c8090bc93b612ed"},
+  "comparative_runtime": {"path": "artifacts/day2_gate_b/comparative_runtime_config_v1.json", "sha256": "a95c980d4946929e6a6228db8b33c98c188aba42b3384ec23cdb403cac66516d"},
+  "shared_evidence_snapshot": {"path": "artifacts/day2_gate_b/evaluation_evidence_snapshots_v1.json", "sha256": "37fba7af1c4ba1ad77014e993941edbed89d9e17af2ef67d37e2e935ecee7274", "snapshot_id": "day2_evidence_resources_v1_empty"},
+  "prior_frozen_artifacts": {"split_v2": "c8182882fd95345141170e8c51d2cde9696a04581b559e83fdee78cce3292e9a", "candidate_manifest_v2": "b9b75187274beb2c7e0ca5c3e60233e3b3d141748dd9033fee10f101774fc1f0", "metric_contract_v1": "5205ab7047b81c08dfeca0b6a04aeee035b37f18bbb7d63276c8073062cbcd3c"},
+  "secret_handling": "No API key, .env value, or credential was read, recorded, or hashed.",
+  "open_04_status": "CLOSED"
+}

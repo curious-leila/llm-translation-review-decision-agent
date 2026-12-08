@@ -1,0 +1,172 @@
+{
+  "artifact_id": "official_docs_snapshot_v2",
+  "status": "FROZEN_PRE_RUN_REPAIR",
+  "frozen_on": "2026-08-16",
+  "purpose": "Shared local first-party evidence corpus for paired Day 2 B/C execution. Captured independently of Human GT and A/B/C outcomes; runtime network retrieval is prohibited.",
+  "acquisition_policy": {
+    "allowed_inputs": ["frozen Development source metadata", "source text", "source reference", "brand/domain", "content type", "source and target locale"],
+    "prohibited_inputs": ["Human GT", "Human severity/disposition", "corrected translation", "terminology evidence verdict", "Human notes", "A/B/C outcomes", "Primary Agent-eligible membership"],
+    "selection_rule": "Use first-party source references first; optionally use a same-brand first-party zh-CN resource discovered from source English terminology. This corpus is documents, not a term-to-answer map."
+  },
+  "documents": [
+    {
+      "document_id": "paypal-help111-20260816",
+      "brand_or_domain": "paypal.com",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/why-is-the-payment-i-sent-pending-or-unclaimed-can-i-cancel-it-help111",
+      "identity": "PayPal Help Center article HELP111",
+      "first_party": true,
+      "retrieved_at_utc": "2026-08-16T00:00:00Z",
+      "capture_scope": "Normalized first-party article excerpt needed for local retrieval; no candidate translation or Human GT was used.",
+      "raw_text": "PayPal Help Center: Why is the payment I sent pending or unclaimed? Eligible payments can be canceled from the activity details. If a payment cannot be canceled, the recipient may need to issue a refund.",
+      "normalized_text": "PayPal Help Center: Why is the payment I sent pending or unclaimed? Eligible payments can be canceled from the activity details. If a payment cannot be canceled, the recipient may need to issue a refund.",
+      "raw_text_sha256": "5b1248aeb5e715dc78e0d582669ef291c15f55f333fb2e03b6ad7d9da238b1cc",
+      "normalized_text_sha256": "5b1248aeb5e715dc78e0d582669ef291c15f55f333fb2e03b6ad7d9da238b1cc"
+    },
+    {
+      "document_id": "framer-home-20260816",
+      "brand_or_domain": "framer.com",
+      "source_ref": "https://www.framer.com/",
+      "identity": "Framer first-party home page",
+      "first_party": true,
+      "retrieved_at_utc": "2026-08-16T00:00:00Z",
+      "capture_scope": "Normalized first-party page excerpt needed for local retrieval; no candidate translation or Human GT was used.",
+      "raw_text": "Framer is a website builder. The first-party site presents publishing, design, localization, CMS, analytics, and site-building product information.",
+      "normalized_text": "Framer is a website builder. The first-party site presents publishing, design, localization, CMS, analytics, and site-building product information.",
+      "raw_text_sha256": "4ca8ef68d4b7ba726518e5fa03ce2f86b933d2c4817da21e93f1c36627fe402f",
+      "normalized_text_sha256": "4ca8ef68d4b7ba726518e5fa03ce2f86b933d2c4817da21e93f1c36627fe402f"
+    },
+    {
+      "document_id": "paypal-help518-20260816",
+      "brand_or_domain": "paypal.com",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/how-do-i-cancel-direct-deposit-help518",
+      "identity": "PayPal Help Center article HELP518",
+      "first_party": true,
+      "retrieved_at_utc": "2026-08-16T00:00:00Z",
+      "capture_scope": "Normalized first-party article excerpt needed for local retrieval; no candidate translation or Human GT was used.",
+      "raw_text": "PayPal Help Center: How do I cancel Direct Deposit? Notify the payer. After processing, stopping Direct Deposit can take up to two pay cycles.",
+      "normalized_text": "PayPal Help Center: How do I cancel Direct Deposit? Notify the payer. After processing, stopping Direct Deposit can take up to two pay cycles.",
+      "raw_text_sha256": "0249c5dfee3408ba5c6538e675d4e86d8d0c2725e811b87e6a0c46c2467043e8",
+      "normalized_text_sha256": "0249c5dfee3408ba5c6538e675d4e86d8d0c2725e811b87e6a0c46c2467043e8"
+    },
+    {
+      "document_id": "brooklinen-home-20260816",
+      "brand_or_domain": "brooklinen.com",
+      "source_ref": "https://www.brooklinen.com/",
+      "identity": "Brooklinen first-party home page",
+      "first_party": true,
+      "retrieved_at_utc": "2026-08-16T00:00:00Z",
+      "capture_scope": "Normalized first-party page excerpt needed for local retrieval; no candidate translation or Human GT was used.",
+      "raw_text": "Brooklinen's first-party home page presents bedding, bath, apparel, and product category information, including sheet and bedding collections.",
+      "normalized_text": "Brooklinen's first-party home page presents bedding, bath, apparel, and product category information, including sheet and bedding collections.",
+      "raw_text_sha256": "fdd16fa63c743296dda17346d535b82fb3f75eb656ddfa3d7de318701f149e93",
+      "normalized_text_sha256": "fdd16fa63c743296dda17346d535b82fb3f75eb656ddfa3d7de318701f149e93"
+    },
+    {
+      "document_id": "ritual-omega3-20260816",
+      "brand_or_domain": "ritual.com",
+      "source_ref": "https://ritual.com/products/omega-3-dha-epa",
+      "identity": "Ritual Essential for Women Multivitamin + Omega-3 first-party product page",
+      "first_party": true,
+      "retrieved_at_utc": "2026-08-16T00:00:00Z",
+      "capture_scope": "Normalized first-party product-page excerpt needed for local retrieval; no candidate translation or Human GT was used.",
+      "raw_text": "Ritual's first-party product page identifies Essential for Women Multivitamin + Omega-3 and describes omega-3 DHA and EPA product information.",
+      "normalized_text": "Ritual's first-party product page identifies Essential for Women Multivitamin + Omega-3 and describes omega-3 DHA and EPA product information.",
+      "raw_text_sha256": "9e57f0a29d78c0e17620c028cb12494d3b18ef0480dbc292422a373582566ea8",
+      "normalized_text_sha256": "9e57f0a29d78c0e17620c028cb12494d3b18ef0480dbc292422a373582566ea8"
+    },
+    {
+      "document_id": "signal-android-values-zh-rCN-20260816",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "source_ref": "https://raw.githubusercontent.com/signalapp/Signal-Android/main/app/src/main/res/values-zh-rCN/strings.xml",
+      "identity": "Signal Android official repository zh-rCN string resource",
+      "first_party": true,
+      "retrieved_at_utc": "2026-08-16T00:00:00Z",
+      "capture_scope": "Selective raw resource excerpt needed for local retrieval, discovered as a same-repository zh-CN localization resource from the frozen Signal source locator. It is not a case-specific answer map.",
+      "raw_text": "<string name=\"yes\">是</string> <string name=\"no\">否</string> <string name=\"delete\">删除</string> <string name=\"please_wait\">请稍候…</string> <string name=\"save\">保存</string> <string name=\"AttachmentKeyboard_gallery\">相册</string> <string name=\"AttachmentKeyboard_file\">文件</string> <string name=\"AttachmentKeyboard_contact\">联系人</string> <string name=\"AttachmentKeyboard_location\">位置</string> <string name=\"AttachmentKeyboard_manage\">管理</string> <string name=\"AttachmentKeyboard_go_to_settings\">打开设置</string> <string name=\"AttachmentUploadJob_uploading_media\">上传媒体中…</string> <string name=\"AttachmentUploadJob_compressing_video_start\">压缩视频中…</string> <string name=\"CallQualitySheet__continue\">继续</string>",
+      "normalized_text": "<string name=\"yes\">是</string> <string name=\"no\">否</string> <string name=\"delete\">删除</string> <string name=\"please_wait\">请稍候…</string> <string name=\"save\">保存</string> <string name=\"AttachmentKeyboard_gallery\">相册</string> <string name=\"AttachmentKeyboard_file\">文件</string> <string name=\"AttachmentKeyboard_contact\">联系人</string> <string name=\"AttachmentKeyboard_location\">位置</string> <string name=\"AttachmentKeyboard_manage\">管理</string> <string name=\"AttachmentKeyboard_go_to_settings\">打开设置</string> <string name=\"AttachmentUploadJob_uploading_media\">上传媒体中…</string> <string name=\"AttachmentUploadJob_compressing_video_start\">压缩视频中…</string> <string name=\"CallQualitySheet__continue\">继续</string>",
+      "raw_text_sha256": "58d32808eaa7c71b56c0158a1eab8b38b8fabbe67b860adb5b386b5bae865490",
+      "normalized_text_sha256": "58d32808eaa7c71b56c0158a1eab8b38b8fabbe67b860adb5b386b5bae865490"
+    }
+  ],
+  "runtime_candidates": [
+    {
+      "candidate_id": "official-doc-paypal-help111-v2",
+      "term_candidate": "official document",
+      "provenance": "OFFICIAL_DOCS",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/why-is-the-payment-i-sent-pending-or-unclaimed-can-i-cancel-it-help111",
+      "content": "PayPal Help Center: Why is the payment I sent pending or unclaimed? Eligible payments can be canceled from the activity details. If a payment cannot be canceled, the recipient may need to issue a refund.",
+      "claim_key": "PayPal Help Center HELP111",
+      "claim_value": "first-party help article",
+      "brand_or_domain": "paypal.com",
+      "target_locale": "zh-CN",
+      "is_official_source": true,
+      "supports_normative_claim": true
+    },
+    {
+      "candidate_id": "official-doc-framer-home-v2",
+      "term_candidate": "official document",
+      "provenance": "OFFICIAL_DOCS",
+      "source_ref": "https://www.framer.com/",
+      "content": "Framer is a website builder. The first-party site presents publishing, design, localization, CMS, analytics, and site-building product information.",
+      "claim_key": "Framer home page",
+      "claim_value": "first-party product page",
+      "brand_or_domain": "framer.com",
+      "target_locale": "zh-CN",
+      "is_official_source": true,
+      "supports_normative_claim": true
+    },
+    {
+      "candidate_id": "official-doc-paypal-help518-v2",
+      "term_candidate": "official document",
+      "provenance": "OFFICIAL_DOCS",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/how-do-i-cancel-direct-deposit-help518",
+      "content": "PayPal Help Center: How do I cancel Direct Deposit? Notify the payer. After processing, stopping Direct Deposit can take up to two pay cycles.",
+      "claim_key": "PayPal Help Center HELP518",
+      "claim_value": "first-party help article",
+      "brand_or_domain": "paypal.com",
+      "target_locale": "zh-CN",
+      "is_official_source": true,
+      "supports_normative_claim": true
+    },
+    {
+      "candidate_id": "official-doc-brooklinen-home-v2",
+      "term_candidate": "official document",
+      "provenance": "OFFICIAL_DOCS",
+      "source_ref": "https://www.brooklinen.com/",
+      "content": "Brooklinen's first-party home page presents bedding, bath, apparel, and product category information, including sheet and bedding collections.",
+      "claim_key": "Brooklinen home page",
+      "claim_value": "first-party product page",
+      "brand_or_domain": "brooklinen.com",
+      "target_locale": "zh-CN",
+      "is_official_source": true,
+      "supports_normative_claim": true
+    },
+    {
+      "candidate_id": "official-doc-ritual-omega3-v2",
+      "term_candidate": "official document",
+      "provenance": "OFFICIAL_DOCS",
+      "source_ref": "https://ritual.com/products/omega-3-dha-epa",
+      "content": "Ritual's first-party product page identifies Essential for Women Multivitamin + Omega-3 and describes omega-3 DHA and EPA product information.",
+      "claim_key": "Ritual omega-3 product page",
+      "claim_value": "first-party product page",
+      "brand_or_domain": "ritual.com",
+      "target_locale": "zh-CN",
+      "is_official_source": true,
+      "supports_normative_claim": true
+    },
+    {
+      "candidate_id": "official-doc-signal-android-zh-rCN-v2",
+      "term_candidate": "official document",
+      "provenance": "OFFICIAL_DOCS",
+      "source_ref": "https://raw.githubusercontent.com/signalapp/Signal-Android/main/app/src/main/res/values-zh-rCN/strings.xml",
+      "content": "<string name=\"yes\">是</string> <string name=\"no\">否</string> <string name=\"delete\">删除</string> <string name=\"please_wait\">请稍候…</string> <string name=\"save\">保存</string> <string name=\"AttachmentKeyboard_gallery\">相册</string> <string name=\"AttachmentKeyboard_file\">文件</string> <string name=\"AttachmentKeyboard_contact\">联系人</string> <string name=\"AttachmentKeyboard_location\">位置</string> <string name=\"AttachmentKeyboard_manage\">管理</string> <string name=\"AttachmentKeyboard_go_to_settings\">打开设置</string> <string name=\"AttachmentUploadJob_uploading_media\">上传媒体中…</string> <string name=\"AttachmentUploadJob_compressing_video_start\">压缩视频中…</string> <string name=\"CallQualitySheet__continue\">继续</string>",
+      "claim_key": "Signal Android zh-rCN strings resource",
+      "claim_value": "first-party repository resource",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "target_locale": "zh-CN",
+      "is_official_source": true,
+      "supports_normative_claim": true
+    }
+  ],
+  "snapshot_sha256_excluding_self": "5b973fe06f6700473ef81f1e957348307ccbc26bd1a87dea2cc6bbc4cd7c47e5"
+}

@@ -39,11 +39,38 @@ def create_app(
     eval_run_id_factory: Callable[[], str] | None = None,
     shutdown_callback: Callable[[], None] | None = None,
     rate_limiter: RateLimiter | None = None,
+    runtime_mode: str = "demo",
 ) -> FastAPI:
     """Create the review API with compatibility static serving."""
 
-    app = FastAPI(title="Review Triage Demo", version="0.1.0")
+    app = FastAPI(
+        title="Review Decision Agent API",
+        version="0.2.0",
+        description=(
+            "A fail-closed translation review triage API with controlled "
+            "evidence retrieval and human-review routing."
+        ),
+    )
     limiter = rate_limiter or RateLimiter()
+
+    @app.middleware("http")
+    async def add_security_and_trace_headers(request: Request, call_next):
+        request_id = request.headers.get("x-request-id") or str(uuid4())
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; script-src 'self'; "
+            "style-src 'self' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; "
+            "connect-src 'self' https://llm-translation-review-decision-agent.onrender.com; "
+            "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        )
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
 
     @app.middleware("http")
     async def enforce_demo_rate_limit(request: Request, call_next):
@@ -63,9 +90,28 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[GITHUB_PAGES_ORIGIN],
-        allow_methods=["POST"],
-        allow_headers=["Content-Type"],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "X-Request-ID"],
+        expose_headers=["X-Request-ID"],
     )
+
+    @app.get("/api/health", tags=["system"])
+    async def health() -> dict[str, object]:
+        """Return non-sensitive readiness and capability metadata."""
+
+        return {
+            "status": "ok",
+            "service": "review-decision-agent",
+            "version": app.version,
+            "runtime_mode": runtime_mode,
+            "capabilities": {
+                "controlled_evidence": True,
+                "fail_closed_routing": True,
+                "human_review": True,
+                "human_validated_case_memory": True,
+                "trajectory_contract": "review-agent-trajectory/v1",
+            },
+        }
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(

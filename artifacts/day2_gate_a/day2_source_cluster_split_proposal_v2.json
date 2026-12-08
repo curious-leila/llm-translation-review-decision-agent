@@ -1,0 +1,60 @@
+{
+  "split_id": "day2_source_cluster_split_proposal_v2",
+  "status": "FROZEN",
+  "frozen_on": "2026-08-14",
+  "freeze_decision": "Product owner approved split v2 with the sole cohort adjustment: CS-011 moved from RESERVE to DEVELOPMENT_AGENT_CHALLENGE and UI-016 moved from DEVELOPMENT_AGENT_CHALLENGE to RESERVE. No Frozen Holdout case or other assignment changed.",
+  "generated_on": "2026-08-14",
+  "manifest_id": "development_candidate_cluster_manifest_v2",
+  "assignment_unit": "day2_cluster_granularity_v2 cluster",
+  "cluster_integrity_rule": "No cluster may cross DEVELOPMENT, FROZEN_HOLDOUT_PROPOSAL, or RESERVE.",
+  "frozen_counts": {"development": 24, "development_naturalistic": 16, "development_agent_challenge": 8, "holdout": 22, "reserve": 17},
+  "partitions": {
+    "DEVELOPMENT_NATURALISTIC": {
+      "case_count": 16,
+      "content_type_distribution": {"MARKETING": 6, "CUSTOMER_SUPPORT": 1, "UI": 9},
+      "case_ids": ["MKT-006","MKT-007","MKT-008","MKT-009","MKT-012","MKT-015","CS-010","UI-001","UI-003","UI-005","UI-006","UI-007","UI-008","UI-011","UI-018","UI-019"],
+      "cluster_ids": ["producthunt:product:recordmeeting","page:framer:home","producthunt:product:co-present","producthunt:product:deskmat-for-mac","page:paypal:pending-unclaimed-payment-help111","signal:ui-001","signal:ui-003","signal:ui-005","signal:ui-006","signal:ui-007","signal:ui-008","signal:ui-011","signal:ui-018","signal:ui-019"]
+    },
+    "DEVELOPMENT_AGENT_CHALLENGE": {
+      "case_count": 8,
+      "content_type_distribution": {"MARKETING": 5, "CUSTOMER_SUPPORT": 1, "UI": 2},
+      "case_ids": ["MKT-018","MKT-020","MKT-021","MKT-022","MKT-031","CS-011","UI-014","UI-017"],
+      "cluster_ids": ["producthunt:product:eqk-eq-with-ai","page:brooklinen:home","page:brooklinen:cool-tencel-core-sheet-set","page:ritual:omega-3-dha-epa","page:paypal:cancel-direct-deposit-help518","signal:ui-014","signal:ui-017"],
+      "selection_time": "before candidate translation generation and before any A/B/C outcome",
+      "selection_basis": "source-intrinsic terminology, factual-claim, product-attribute, or platform-technical-context features only",
+      "feature_tags": {
+        "MKT-018": ["specialized audio terminology", "platform-specific claim", "quantified profile count"],
+        "MKT-020": ["product-material terminology", "quantified product claim"],
+        "MKT-021": ["product-material terminology", "comparative product claim"],
+        "MKT-022": ["trademarked material name", "product composition terminology"],
+        "MKT-031": ["specialized omega-3 terminology", "quantified product claim"],
+        "CS-011": ["official payment-process terminology", "direct-deposit timing and payer workflow"],
+        "UI-014": ["platform permission/access terminology", "media-selection context"],
+        "UI-017": ["technical media-processing terminology", "progress-state context"]
+      }
+    },
+    "FROZEN_HOLDOUT_PROPOSAL": {
+      "case_count": 22,
+      "content_type_distribution": {"MARKETING": 5, "CUSTOMER_SUPPORT": 3, "UI": 14},
+      "case_ids": ["MKT-013","MKT-014","MKT-016","MKT-017","MKT-019","CS-014","CS-015","CS-016","UI-015","UI-020","UI-021","UI-022","UI-034","UI-035","UI-036","UI-037","UI-039","UI-040","UI-041","UI-042","UI-043","UI-044"],
+      "cluster_ids": ["producthunt:product:jam-pod","producthunt:product:mentalhappy","page:linear:customers-boom","huggingface:space:customer-support-intent-classification:app.py:L29","signal:ui-015","signal:ui-020","signal:ui-021","jitsi:ui-022","home-assistant:ui-034","home-assistant:ui-035","home-assistant:ui-036","home-assistant:ui-037","home-assistant:ui-039","home-assistant:ui-040","home-assistant:ui-041","home-assistant:ui-042","home-assistant:ui-043","home-assistant:ui-044"]
+    },
+    "RESERVE": {
+      "case_count": 17,
+      "content_type_distribution": {"MARKETING": 6, "CUSTOMER_SUPPORT": 2, "UI": 9},
+      "case_ids": ["MKT-023","MKT-024","MKT-026","MKT-027","MKT-028","MKT-029","CS-008","CS-009","UI-016","UI-023","UI-024","UI-025","UI-026","UI-027","UI-028","UI-029","UI-033"],
+      "cluster_ids": ["page:olipop:home","page:nativecos:home","page:nativecos:about-us","page:nativecos:dry-shampoo","page:linear:now-code-intelligence","page:paypal:cancel-withdrawal-help494","signal:ui-016","jitsi:ui-023","jitsi:ui-024","jitsi:ui-025","jitsi:ui-026","jitsi:ui-027","jitsi:ui-028","jitsi:ui-029","jitsi:ui-033"]
+    }
+  },
+  "validations": {
+    "eligible_source_count": 63,
+    "every_clean_eligible_source_assigned_once": true,
+    "cluster_cross_partition_leakage_count": 0,
+    "content_types_present_in_development": ["MARKETING","CUSTOMER_SUPPORT","UI"],
+    "content_types_present_in_holdout": ["MARKETING","CUSTOMER_SUPPORT","UI"],
+    "content_types_present_in_reserve": ["MARKETING","CUSTOMER_SUPPORT","UI"],
+    "candidate_translation_inputs_read": false,
+    "human_gt_inputs_read": false,
+    "ab_or_c_outcomes_read": false
+  }
+}

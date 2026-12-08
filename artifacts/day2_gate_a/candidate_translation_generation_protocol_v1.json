@@ -1,0 +1,19 @@
+{
+  "protocol_id": "candidate_translation_generation_protocol_v1",
+  "status": "FROZEN-CANDIDATE",
+  "execution_authorized": false,
+  "direction": "en_to_zh-CN",
+  "output_contract": "translation_only",
+  "candidate_count_per_source": 1,
+  "shared_candidate_across_abc": true,
+  "prompt": {
+    "path": "prompts/day2_candidate_generation/prompt_candidate_translation_v1.md",
+    "prompt_id": "candidate_translation_en_zh_cn_v1",
+    "sha256": "919e43db6d2a5a9908ceb7b44134a493cb238b391390ac415345cb29f75e5ffd"
+  },
+  "provider": "OPEN_EVAL_DECISION",
+  "model": "OPEN_EVAL_DECISION",
+  "coupling_disclosure": "If deepseek-v4-flash is selected while evaluators use the DeepSeek family, disclose shared-model-family coupling bias.",
+  "calls_executed": 0,
+  "candidates_generated": 0
+}

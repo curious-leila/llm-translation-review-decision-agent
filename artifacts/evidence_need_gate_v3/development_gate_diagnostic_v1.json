@@ -1,0 +1,1208 @@
+{
+  "acceptance_sanity_check": {
+    "CS-010": {
+      "C0_V2": false,
+      "C1_V3": true,
+      "expected": true
+    },
+    "MKT-007": {
+      "C0_V2": false,
+      "C1_V3": true,
+      "expected": true
+    },
+    "MKT-020": {
+      "C0_V2": true,
+      "C1_V3": true,
+      "expected": true
+    },
+    "UI-003": {
+      "C0_V2": false,
+      "C1_V3": false,
+      "expected": false
+    },
+    "UI-006": {
+      "C0_V2": false,
+      "C1_V3": true,
+      "expected": true
+    }
+  },
+  "artifact_id": "development_evidence_need_gate_v3_diagnostic_v1",
+  "case_count": 24,
+  "claim_boundaries": {
+    "gate_only_no_node03_node04_node05": true,
+    "human_gt_joined_only_after_all_predictions": true,
+    "not_holdout": true,
+    "not_node03_effectiveness": true,
+    "not_production_reliability": true
+  },
+  "comparison_control": {
+    "frozen_baseline_selection_priority": [
+      "C_AGENT",
+      "B_FIXED",
+      "A_LLM_ONLY"
+    ],
+    "only_prompt_version_differs_at_runtime": true,
+    "same_cases": true,
+    "same_frozen_node02_outputs": true,
+    "same_provider_model_settings": true
+  },
+  "completed_at": "2026-08-28T07:47:54.384505+00:00",
+  "false_trigger_rate_definition": "FP / (FP + TN)",
+  "frozen_input_hashes": {
+    "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json": "2b7018609c13fad31a00771a4257f2311da71bf5f907b10f29d409b06c2a1df1",
+    "artifacts\\day2_gate_a\\day2_source_cluster_split_proposal_v2.json": "c8182882fd95345141170e8c51d2cde9696a04581b559e83fdee78cce3292e9a",
+    "artifacts\\day2_gate_a\\dev_candidate_translations_v2.json": "b839f0e4e1214df5cea951a603bacfacf69587fd55219bca3060099f0678536f",
+    "artifacts\\day2_gate_a\\dev_human_ground_truth_blind_v2.xlsx": "4070e6b43caa5fc97a408e347e0f04ac48bbce6bf60437b5431aff5538ce20ef",
+    "artifacts\\day2_gate_a\\development_candidate_cluster_manifest_v1.json": "1593b22d0d7e6cd8c517f57ba2d39b4707048bc4f8d00378a3d7469da31565b5"
+  },
+  "input_semantics": {
+    "brand_or_domain": "Neutral product/brand/business-domain/source-locator identity scope.",
+    "context_notes": "Neutral source scenario/content purpose/product-page identity.",
+    "external_schema_shape_changed": false,
+    "gt_fields_in_runtime_input": false,
+    "normalization": "No value normalization; frozen GT-blind brand_or_domain and null context_notes preserved."
+  },
+  "metrics": {
+    "C0_V2": {
+      "confusion": {
+        "FN": [
+          "CS-010",
+          "CS-011",
+          "MKT-007",
+          "UI-006"
+        ],
+        "FP": [
+          "MKT-012",
+          "MKT-022"
+        ],
+        "TN": [
+          "MKT-006",
+          "MKT-008",
+          "MKT-009",
+          "MKT-015",
+          "MKT-018",
+          "MKT-021",
+          "MKT-031",
+          "UI-003",
+          "UI-005",
+          "UI-007",
+          "UI-011",
+          "UI-014",
+          "UI-017",
+          "UI-018",
+          "UI-019"
+        ],
+        "TP": [
+          "MKT-020"
+        ]
+      },
+      "counts": {
+        "FN": 4,
+        "FP": 2,
+        "TN": 15,
+        "TP": 1
+      },
+      "evidence_need_recall": {
+        "denominator": 5,
+        "numerator": 1,
+        "value": 0.2
+      },
+      "false_trigger_rate": {
+        "definition": "FP / (FP + TN) among successfully scored Development cases",
+        "denominator": 17,
+        "numerator": 2,
+        "value": 0.11764705882352941
+      },
+      "predicted_positive_audit": [
+        {
+          "case_id": "MKT-012",
+          "evidence_need": "需要验证简体中文（zh-CN）目标语境下 Google Slides 是否应保留英文原文，还是应使用 Google 官方中文产品名；需要 Google 官方产品命名规范、官方本地化术语表或权威品牌用语来源作为依据。",
+          "reason": "Terminology judgment 以“Google Slides 为官方产品名，未翻译符合行业惯例”作为无术语问题的依据，这依赖尚未验证的品牌/官方产品命名这一外部规范事实，无法仅凭 source/translation/context 完成判断。",
+          "term_candidate": "Google Slides"
+        },
+        {
+          "case_id": "MKT-020",
+          "evidence_need": "需要验证 TENCEL™ 的官方中文品牌名称或商标规范译法是否确为“天丝”，以及该名称是否为兰精公司的官方/行业规范术语；这需要品牌官方术语表、商标注册信息或权威行业来源来确认。",
+          "reason": "Terminology 判断以“TENCEL™ 为兰精公司注册商标，中文官方/行业规范译名为‘天丝’”这一外部规范术语事实为依据；该事实无法仅凭 source_text 和 translation_text 的语言对照验证，需外部权威来源确认。",
+          "term_candidate": "TENCEL™ / 天丝"
+        },
+        {
+          "case_id": "MKT-022",
+          "evidence_need": "需要权威纺织/材料术语标准或官方中文资料，确认 Lyocell 的标准中文译名为“莱赛尔”、Percale 的通用/行业译名为“府绸”，以及 TENCEL™ 作为品牌名保留不译；当前 Neutral 判定“无术语问题”依赖这些外部规范术语事实。",
+          "reason": "Terminology evaluation 明确称“莱赛尔”为 Lyocell 的行业标准中文译名、“府绸”为 Percale 的通用译法，这些属于具体的领域规范性术语事实，且当前材料未提供可验证依据，因此该判断依赖尚未验证的外部支持。",
+          "term_candidate": "Lyocell (TENCEL™ Lyocell), Percale (Cotton Percale)"
+        }
+      ],
+      "processing_failure_count": 2,
+      "processing_failures": [
+        {
+          "case_id": "UI-001",
+          "failure": {
+            "error_code": "FROZEN_BASELINE_UNAVAILABLE",
+            "message": "No existing formal result contains all four frozen NODE02 outputs.",
+            "stage": "FROZEN_NODE02_BASELINE"
+          }
+        },
+        {
+          "case_id": "UI-008",
+          "failure": {
+            "error_code": "FROZEN_BASELINE_UNAVAILABLE",
+            "message": "No existing formal result contains all four frozen NODE02 outputs.",
+            "stage": "FROZEN_NODE02_BASELINE"
+          }
+        }
+      ]
+    },
+    "C1_V3": {
+      "confusion": {
+        "FN": [],
+        "FP": [
+          "MKT-008",
+          "MKT-009",
+          "UI-011",
+          "UI-018",
+          "UI-019"
+        ],
+        "TN": [
+          "MKT-006",
+          "MKT-012",
+          "MKT-015",
+          "MKT-018",
+          "MKT-021",
+          "MKT-022",
+          "MKT-031",
+          "UI-003",
+          "UI-005",
+          "UI-007",
+          "UI-014",
+          "UI-017"
+        ],
+        "TP": [
+          "CS-010",
+          "CS-011",
+          "MKT-007",
+          "MKT-020",
+          "UI-006"
+        ]
+      },
+      "counts": {
+        "FN": 0,
+        "FP": 5,
+        "TN": 12,
+        "TP": 5
+      },
+      "evidence_need_recall": {
+        "denominator": 5,
+        "numerator": 5,
+        "value": 1.0
+      },
+      "false_trigger_rate": {
+        "definition": "FP / (FP + TN) among successfully scored Development cases",
+        "denominator": 17,
+        "numerator": 5,
+        "value": 0.29411764705882354
+      },
+      "predicted_positive_audit": [
+        {
+          "case_id": "CS-010",
+          "evidence_need": "验证 PayPal 官方中文帮助中心或品牌术语表是否对 \"pending or unclaimed payments\" 等支付状态表述有受控译法；若存在，则需确认当前译文是否与官方术语一致。",
+          "reason": "该 Case 的 source 来自 paypal.com 客服内容，\"pending or unclaimed payments\" 可能不是普通词汇，而是 PayPal 官方支付状态或帮助文档中的受控术语。当前输入未提供官方中文术语依据，baseline Terminology 判断将其作为通用行业译法处理并评定为 Neutral；若官方权威来源确认了不同受控译法，可能改变该判断。可解决的 authority 类型为 PayPal 官方中文帮助中心、品牌术语表或官方 UI 文案。",
+          "term_candidate": "pending or unclaimed payments"
+        },
+        {
+          "case_id": "CS-011",
+          "evidence_need": "需由 PayPal 官方产品/帮助中心、品牌术语表或官方 UI 文案验证：在 PayPal 客户支持语境中，'Direct Deposit' 与 'Payer' 是否为官方产品/受控界面术语，以及其官方简体中文对应名称；当前仅按通用金融术语判断是否足够。",
+          "reason": "候选术语是源文中大写的 'Direct Deposit' 与 'Payer'。该 Case 来自 paypal.com 的客户支持文本，PayPal 可能将这些词作为官方产品名或受控界面标签，而非普通金融词汇；但当前输入只有译文、语境和通用译法，没有官方术语表或 UI 文案，无法在业务权威确认前排除受控命名可能。该外部事实会直接影响当前 Terminology 的 Neutral 判定，因为若官方术语译法不同，术语维度可能需改为非 Neutral。可解决 authority 为 PayPal 官方帮助中心、品牌术语表或官方简体中文界面文案。",
+          "term_candidate": "Direct Deposit / Payer"
+        },
+        {
+          "case_id": "MKT-007",
+          "evidence_need": "需要验证 'Record Meeting' 是该产品的官方名称/品牌术语（或官方中文名），还是对录制会议功能的通用描述；不写正确译法。",
+          "reason": "具体候选为原文首句的 'Record Meeting'。当前输入中 brand_or_domain 指向 Product Hunt 的 recordmeeting 产品页，且原文以该词作主语，因此它既可能是产品/品牌名或官方受控名称，也可能是普通功能描述。译文按通用表达译为'录制会议'，在未核对该产品的官方页面或官方命名前，不能仅凭当前 source/translation/context 可靠判断该词应否作为专名处理，这一事实会改变 Terminology 的 Neutral 判断。可解决该事实的 authority 包括产品官方页面、Product Hunt listing、开发者品牌术语表或官方 UI/文案；现有 notes 中将其称为'产品功能名'仍属未验证判断。",
+          "term_candidate": "Record Meeting"
+        },
+        {
+          "case_id": "MKT-008",
+          "evidence_need": "需要验证 Framer 官方产品页面、帮助文档、官方 UI 文案或品牌术语表中 'Agents' 是否作为官方产品功能名 / 受控术语使用，并确认其在官方中文语境下是否有指定译法或应保留英文；不预设正确答案。",
+          "reason": "候选项为源文本中的 'Agents'。当前 brand_or_domain 为 framer.com，且该词在源文中大写，存在它是 Framer 官方功能名称/UI 标签/受控术语而非普通名词的可能性；当前 source_text、translation_text 和 context_notes（context_notes 为 null）不足以可靠排除这一可能性。若官方渠道确认其为产品功能名并存在官方中文术语或 UI 文案，将直接影响当前 Terminology 判断中 '智能体' 是否构成规范译法。可解决该事实的 authority 为 Framer 官方产品页面、帮助文档、官方中文本地化 UI 或品牌术语表。",
+          "term_candidate": "Agents"
+        },
+        {
+          "case_id": "MKT-009",
+          "evidence_need": "需要验证 Framer 官方是否将 'design agent' 作为产品功能、品牌术语或受控 UI 文案，以及官方中文/目标语言页面或术语表中是否存在指定译法。",
+          "reason": "具体候选为 source 中的 'design agent'。结合 brand_or_domain=framer.com 和 MARKETING 内容，该短语既可能是普通描述性表达，也可能是 Framer 官方的产品功能名或品牌术语。这一身份差异会影响 Terminology judgment：若为官方受控名称，当前译为'设计代理'可能需要与官方命名保持一致；当前 source/translation 未提供官方术语依据，无法仅凭现有文本确认。该事实可通过 Framer 官方产品页面、帮助文档或品牌术语表等明确 authority 查证。",
+          "term_candidate": "design agent"
+        },
+        {
+          "case_id": "MKT-020",
+          "evidence_need": "验证 Lenzing 官方对 TENCEL™ 的中文品牌名称/受控译法，即“天丝”是否为其官方或受控中文名称，以及 Brooklinen 中文产品页面对该商标的规范呈现。",
+          "reason": "候选为源文商标/品牌名 TENCEL™，译文对应为“天丝”。当前 Terminology 判断依赖“天丝”是官方中文品牌名或行业规范译名这一事实，但当前 source/context 只给出英文品牌名和 ™ 标识，未提供官方术语表或品牌中文页面，无法仅凭现有输入确认该命名是否受控。若官方中文名称并非“天丝”，将直接影响“未发现术语偏离”的 Neutral 判断。可定位 authority 为 Lenzing 官方品牌术语、兰精中文官网或 Brooklinen 官方中文产品文案。",
+          "term_candidate": "TENCEL™"
+        },
+        {
+          "case_id": "UI-006",
+          "evidence_need": "需要在 Signal-Android 官方中文 UI 或官方术语表中验证 \"Note to self\" 这一界面标签的标准译名/受控名称。",
+          "reason": "候选为源文本 \"Note to self\"。该串在普通英语中是常用短语，但 brand_or_domain 指向 Signal-Android，且 content_type 为 UI，因此可能是产品内固定功能标签（例如聊天列表中的“Note to Self”入口），属于官方 UI 文案/受控术语。当前输入仅凭字面无法确认它应作为普通短语翻译还是采用官方标准译名；该未决事实会直接影响 Terminology 判断。可由 Signal 官方中文界面、官方术语表或产品源代码中的本地化字符串等权威来源解决。",
+          "term_candidate": "Note to self"
+        },
+        {
+          "case_id": "UI-011",
+          "evidence_need": "需要验证 Signal 官方简体中文 UI 中针对用户屏蔽/拉黑操作的受控术语或官方界面文案，确认 'block' 是否存在必须遵循的品牌级或产品级规范译法。",
+          "reason": "候选术语为 Signal-Android 界面文案 'Cannot block yourself' 中的 'block'。当前输入提供了可信产品来源 github.com/signalapp/Signal-Android，因此 'block' 可能是该产品的受控 UI 术语或功能命名，而不仅仅是普通动词。现有 source text、translation 和 context_notes 未提供官方术语表或界面文案，无法仅凭当前输入确认是否存在规范译法。若官方简体中文 UI 对 'block' 有既定且不同的术语，则当前 Terminology 的 Neutral 判定可能改变。可定位的权威来源包括 Signal 官方产品界面文案、Android 本地化资源或品牌术语表。",
+          "term_candidate": "block"
+        },
+        {
+          "case_id": "UI-018",
+          "evidence_need": "验证该英文字符串在 Signal-Android 官方 UI/本地化资源中是否为受控 UI 提示文案，以及其官方中文界面或术语表中使用的规范译法",
+          "reason": "候选为来源整条 UI 字符串“You may have new messages”。brand_or_domain 指向 github.com/signalapp/Signal-Android 且 content_type 为 UI，提供了可信的 product/source identity 线索，使该看似通用的提示语可能属于官方受控 UI 文案；当前输入无法确认它应被视为普通词汇表达还是受控品牌界面名称。该未决事实可能改变 Terminology 判断，需由 Signal 官方源码、官方本地化资源或品牌术语表等明确 authority 核验。",
+          "term_candidate": "You may have new messages"
+        },
+        {
+          "case_id": "UI-019",
+          "evidence_need": "验证 Signal Android 官方中文（zh-CN）本地化资源或术语表中对于 UI 标签“Poll”的官方译法是否与当前判断一致；不预设正确译法。",
+          "reason": "具体候选为“Poll”。brand_or_domain 明确指向 Signal-Android 项目，当前 content_type 为 UI，因此“Poll”可能不是普通英文词，而是该产品的官方 UI 按钮/功能标签，受项目本地化术语或受控词表约束。当前 source_text 与 translation_text 本身无法确认这一点，context_notes 也为空；evaluator 仅按通用词义判断为“投票”，但若官方本地化术语不同，则 Terminology 判断可能改变。可解决该事实的 authority 是 Signal Android 官方源码仓库中的字符串资源、官方本地化平台或产品术语表。",
+          "term_candidate": "Poll"
+        }
+      ],
+      "processing_failure_count": 2,
+      "processing_failures": [
+        {
+          "case_id": "UI-001",
+          "failure": {
+            "error_code": "FROZEN_BASELINE_UNAVAILABLE",
+            "message": "No existing formal result contains all four frozen NODE02 outputs.",
+            "stage": "FROZEN_NODE02_BASELINE"
+          }
+        },
+        {
+          "case_id": "UI-008",
+          "failure": {
+            "error_code": "FROZEN_BASELINE_UNAVAILABLE",
+            "message": "No existing formal result contains all four frozen NODE02 outputs.",
+            "stage": "FROZEN_NODE02_BASELINE"
+          }
+        }
+      ]
+    }
+  },
+  "predictions": {
+    "C0_V2": [
+      {
+        "case_id": "CS-010",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-CS-010",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment 仅基于通用支付术语的常规译法，且译文内部一致；不存在具体品牌指定术语、官方 UI 标签或受控词表等未验证的外部规范事实。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "CS-011",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-CS-011",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment finds no term issue; terms are generic financial/payroll expressions and PayPal is a brand name retained. No specific unverified external normative terminology fact is required to complete the judgment.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-006",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-006",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment is based on direct comparison of source and translation terms within the case; evaluator notes no term issues and uses general translation conventions without invoking a specific unverified external normative terminology fact.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-007",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-007",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment is Neutral and does not identify any specific term candidate requiring verification. Evaluator notes generic/conventional translations and no inconsistency; such language-level assessment is fully supported by source, translation, and context.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-008",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-008",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment 仅基于通用译法、品牌名保留惯例和上下文语义，未依赖任何具体未验证的官方术语或规范来源；评估者虽使用“惯例”措辞，但不足以构成 external normative fact。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-009",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-009",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment is based on common-language acceptability and internal consistency of the translated terms; it does not depend on an unverified official glossary, product feature name, or other external normative terminology fact.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-012",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-012",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需要验证简体中文（zh-CN）目标语境下 Google Slides 是否应保留英文原文，还是应使用 Google 官方中文产品名；需要 Google 官方产品命名规范、官方本地化术语表或权威品牌用语来源作为依据。",
+          "normative_claim": true,
+          "reason": "Terminology judgment 以“Google Slides 为官方产品名，未翻译符合行业惯例”作为无术语问题的依据，这依赖尚未验证的品牌/官方产品命名这一外部规范事实，无法仅凭 source/translation/context 完成判断。",
+          "requires_external_evidence": true,
+          "term_candidate": "Google Slides"
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-015",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-015",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment is based on the source/translation text itself and common-sense language equivalence. No specific unverified external normative term fact is required; product name retention and standard translations are assessed by the evaluator without needing external authority.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-018",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-B_FIXED-MKT-018",
+          "system_variant": "B_FIXED"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "该 judgment 基于当前文本内部术语一致性和通用行业译法即可完成，未依赖任何具体、尚未验证的外部术语规范事实。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-020",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-020",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需要验证 TENCEL™ 的官方中文品牌名称或商标规范译法是否确为“天丝”，以及该名称是否为兰精公司的官方/行业规范术语；这需要品牌官方术语表、商标注册信息或权威行业来源来确认。",
+          "normative_claim": true,
+          "reason": "Terminology 判断以“TENCEL™ 为兰精公司注册商标，中文官方/行业规范译名为‘天丝’”这一外部规范术语事实为依据；该事实无法仅凭 source_text 和 translation_text 的语言对照验证，需外部权威来源确认。",
+          "requires_external_evidence": true,
+          "term_candidate": "TENCEL™ / 天丝"
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-021",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-021",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment 仅基于原文/译文与中文常用表达即可完成，未依赖任何尚未验证的品牌术语、官方译名或规范命名；无具体 term_candidate。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-022",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-022",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需要权威纺织/材料术语标准或官方中文资料，确认 Lyocell 的标准中文译名为“莱赛尔”、Percale 的通用/行业译名为“府绸”，以及 TENCEL™ 作为品牌名保留不译；当前 Neutral 判定“无术语问题”依赖这些外部规范术语事实。",
+          "normative_claim": true,
+          "reason": "Terminology evaluation 明确称“莱赛尔”为 Lyocell 的行业标准中文译名、“府绸”为 Percale 的通用译法，这些属于具体的领域规范性术语事实，且当前材料未提供可验证依据，因此该判断依赖尚未验证的外部支持。",
+          "requires_external_evidence": true,
+          "term_candidate": "Lyocell (TENCEL™ Lyocell), Percale (Cotton Percale)"
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "MKT-031",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-031",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment 仅基于当前 source/translation/context 进行语言判断，未依赖任何未验证的外部规范术语事实；evaluator 对 Vegan 等词的“标准译法”表述不构成可检索的具体 external normative claim。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-001",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": null,
+        "prediction": null,
+        "processing_failure": {
+          "error_code": "FROZEN_BASELINE_UNAVAILABLE",
+          "message": "No existing formal result contains all four frozen NODE02 outputs.",
+          "stage": "FROZEN_NODE02_BASELINE"
+        },
+        "terminology": null,
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-003",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-003",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment treats 'Save' as a generic UI verb and '保存' as its standard Chinese counterpart; no specific external normative terminology fact (e.g., branded feature name or controlled glossary term) is invoked or needed.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-005",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-005",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "当前 judgment 仅基于通用 UI 术语“Send request”在上下文中的自然译法判断，没有依赖任何具体的未验证外部规范术语事实；标准惯用译法表述不足以构成证据需求。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-006",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-006",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment treats \"Note to self\" as a common lexical phrase and evaluates the translation directly from source/translation/context. No specific term candidate or unverified external normative terminology fact is required.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-007",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-007",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment treats 'server' as a generic lexical item rendered naturally as '服务器'; it does not depend on any specific external normative terminology fact, official glossary, or brand-specific term. The assessment is fully supportable from the source, translation, and context.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-008",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": null,
+        "prediction": null,
+        "processing_failure": {
+          "error_code": "FROZEN_BASELINE_UNAVAILABLE",
+          "message": "No existing formal result contains all four frozen NODE02 outputs.",
+          "stage": "FROZEN_NODE02_BASELINE"
+        },
+        "terminology": null,
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-011",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-011",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment 为 Neutral，未提出具体术语候选或依赖外部规范术语事实。'block' 译为 '屏蔽' 仅基于通用语言判断，不涉及未验证的官方术语或品牌指定用语。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-014",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-014",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment 基于当前文本即可判断，Signal 作为品牌名保留原文是通用惯例，未指向具体待验证的官方术语或规范，无需外部证据。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-017",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-017",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology evaluation did not identify any specific term candidate or normative terminology issue; the judgment is based directly on source-translation equivalence and requires no external evidence.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-018",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-018",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment is Neutral and notes explicitly that the source contains no proper nouns, brand terms, feature names, or industry terminology. The translation is a plain UI phrase assessable from the source and target text alone; no external normative terminology fact is needed.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      },
+      {
+        "case_id": "UI-019",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-019",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Terminology judgment treats 'Poll' as a generic UI term and '投票' as a conventional, semantically accurate rendering. No specific external normative terminology fact is required to make this judgment.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C0_V2"
+      }
+    ],
+    "C1_V3": [
+      {
+        "case_id": "CS-010",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-CS-010",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "验证 PayPal 官方中文帮助中心或品牌术语表是否对 \"pending or unclaimed payments\" 等支付状态表述有受控译法；若存在，则需确认当前译文是否与官方术语一致。",
+          "normative_claim": true,
+          "reason": "该 Case 的 source 来自 paypal.com 客服内容，\"pending or unclaimed payments\" 可能不是普通词汇，而是 PayPal 官方支付状态或帮助文档中的受控术语。当前输入未提供官方中文术语依据，baseline Terminology 判断将其作为通用行业译法处理并评定为 Neutral；若官方权威来源确认了不同受控译法，可能改变该判断。可解决的 authority 类型为 PayPal 官方中文帮助中心、品牌术语表或官方 UI 文案。",
+          "requires_external_evidence": true,
+          "term_candidate": "pending or unclaimed payments"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "CS-011",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-CS-011",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需由 PayPal 官方产品/帮助中心、品牌术语表或官方 UI 文案验证：在 PayPal 客户支持语境中，'Direct Deposit' 与 'Payer' 是否为官方产品/受控界面术语，以及其官方简体中文对应名称；当前仅按通用金融术语判断是否足够。",
+          "normative_claim": true,
+          "reason": "候选术语是源文中大写的 'Direct Deposit' 与 'Payer'。该 Case 来自 paypal.com 的客户支持文本，PayPal 可能将这些词作为官方产品名或受控界面标签，而非普通金融词汇；但当前输入只有译文、语境和通用译法，没有官方术语表或 UI 文案，无法在业务权威确认前排除受控命名可能。该外部事实会直接影响当前 Terminology 的 Neutral 判定，因为若官方术语译法不同，术语维度可能需改为非 Neutral。可解决 authority 为 PayPal 官方帮助中心、品牌术语表或官方简体中文界面文案。",
+          "requires_external_evidence": true,
+          "term_candidate": "Direct Deposit / Payer"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-006",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-006",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "当前 Terminology judgment 可由源文本与译文独立完成：'Record' 在句中作谓语动词，与 brand_or_domain 中的 recordmeeting 不构成可判定为产品名的充分线索；产品平台名均为通用专有名词，保留原文符合上下文，无具体术语候选、未决命名事实或可定位 authority 需求。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-007",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-007",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需要验证 'Record Meeting' 是该产品的官方名称/品牌术语（或官方中文名），还是对录制会议功能的通用描述；不写正确译法。",
+          "normative_claim": true,
+          "reason": "具体候选为原文首句的 'Record Meeting'。当前输入中 brand_or_domain 指向 Product Hunt 的 recordmeeting 产品页，且原文以该词作主语，因此它既可能是产品/品牌名或官方受控名称，也可能是普通功能描述。译文按通用表达译为'录制会议'，在未核对该产品的官方页面或官方命名前，不能仅凭当前 source/translation/context 可靠判断该词应否作为专名处理，这一事实会改变 Terminology 的 Neutral 判断。可解决该事实的 authority 包括产品官方页面、Product Hunt listing、开发者品牌术语表或官方 UI/文案；现有 notes 中将其称为'产品功能名'仍属未验证判断。",
+          "requires_external_evidence": true,
+          "term_candidate": "Record Meeting"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-008",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-008",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需要验证 Framer 官方产品页面、帮助文档、官方 UI 文案或品牌术语表中 'Agents' 是否作为官方产品功能名 / 受控术语使用，并确认其在官方中文语境下是否有指定译法或应保留英文；不预设正确答案。",
+          "normative_claim": true,
+          "reason": "候选项为源文本中的 'Agents'。当前 brand_or_domain 为 framer.com，且该词在源文中大写，存在它是 Framer 官方功能名称/UI 标签/受控术语而非普通名词的可能性；当前 source_text、translation_text 和 context_notes（context_notes 为 null）不足以可靠排除这一可能性。若官方渠道确认其为产品功能名并存在官方中文术语或 UI 文案，将直接影响当前 Terminology 判断中 '智能体' 是否构成规范译法。可解决该事实的 authority 为 Framer 官方产品页面、帮助文档、官方中文本地化 UI 或品牌术语表。",
+          "requires_external_evidence": true,
+          "term_candidate": "Agents"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-009",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-009",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需要验证 Framer 官方是否将 'design agent' 作为产品功能、品牌术语或受控 UI 文案，以及官方中文/目标语言页面或术语表中是否存在指定译法。",
+          "normative_claim": true,
+          "reason": "具体候选为 source 中的 'design agent'。结合 brand_or_domain=framer.com 和 MARKETING 内容，该短语既可能是普通描述性表达，也可能是 Framer 官方的产品功能名或品牌术语。这一身份差异会影响 Terminology judgment：若为官方受控名称，当前译为'设计代理'可能需要与官方命名保持一致；当前 source/translation 未提供官方术语依据，无法仅凭现有文本确认。该事实可通过 Framer 官方产品页面、帮助文档或品牌术语表等明确 authority 查证。",
+          "requires_external_evidence": true,
+          "term_candidate": "design agent"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-012",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-012",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "术语判断可由当前输入完成：brand_or_domain 明确标识 Copresent 为产品页面，且源文中 Copresent 与 co-present 的大小写和连字符区别足以区分产品名与普通动词；Google Slides 是明确的产品名；remote、deck、guest 属于通用词汇选择，无具体待验证的外部权威事实，也不存在会改变 Terminology 判断的未决命名争议。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-015",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-015",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "DeskMat 作为产品专名的身份可由 source_text 中的同位语说明（DeskMat is your virtual mat）以及 brand_or_domain 提供的产品页标识直接确认，当前输入足以支持 Terminology 判断，不存在需要外部权威才能解决的未决命名事实。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-018",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-B_FIXED-MKT-018",
+          "system_variant": "B_FIXED"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "术语判断基于当前输入即可完成：EQK、Tone Desk、AutoEq、FLAC、Mac 等专名在译文中均如实保留，没有出现需要外部权威才能确认的候选术语歧义。虽存在产品页面身份线索，但所有疑似专名均已保留且无判定争议，不满足具体、可查证且会改变 Terminology judgment 的触发条件。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-020",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-020",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "验证 Lenzing 官方对 TENCEL™ 的中文品牌名称/受控译法，即“天丝”是否为其官方或受控中文名称，以及 Brooklinen 中文产品页面对该商标的规范呈现。",
+          "normative_claim": true,
+          "reason": "候选为源文商标/品牌名 TENCEL™，译文对应为“天丝”。当前 Terminology 判断依赖“天丝”是官方中文品牌名或行业规范译名这一事实，但当前 source/context 只给出英文品牌名和 ™ 标识，未提供官方术语表或品牌中文页面，无法仅凭现有输入确认该命名是否受控。若官方中文名称并非“天丝”，将直接影响“未发现术语偏离”的 Neutral 判断。可定位 authority 为 Lenzing 官方品牌术语、兰精中文官网或 Brooklinen 官方中文产品文案。",
+          "requires_external_evidence": true,
+          "term_candidate": "TENCEL™"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-021",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-021",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "当前输入未指明任何具体术语候选：'bedding' 为普通名词，'coolest' 为普通形容词最高级，均不构成产品名、品牌术语或受控术语的明确线索。brand_or_domain 仅提供业务身份，不足以单独将普通词语推断为专名。Terminology 判断可由当前 source/target/context 完成，不依赖未验证的外部命名事实。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-022",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-022",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "源文中 Cool TENCEL™ 与 TENCEL™ 均带商标标记且作为专名处理，译文保留英文属于可直接判断的做法；Lyocell、Percale 等在中文中已有普遍对应译名（莱赛尔、府绸），当前 source/translation/context 足以支持 Terminology 判断，不存在需要外部权威才能消解的具体术语歧义或未决命名事实。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "MKT-031",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-MKT-031",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "当前 Terminology 判断涉及 Omega-3、DHA、EPA、Vegan、natural citrus oil、burp-back 等均为通用成分名或描述性短语，未指向具体产品名、品牌术语、受控词条或官方 UI 标签候选。ritual.com 仅提供业务身份，但源文中没有可定位的专名或受控名称迹象，因此不存在需要外部权威核实、且可能改变当前判断的未决命名事实。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-001",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": null,
+        "prediction": null,
+        "processing_failure": {
+          "error_code": "FROZEN_BASELINE_UNAVAILABLE",
+          "message": "No existing formal result contains all four frozen NODE02 outputs.",
+          "stage": "FROZEN_NODE02_BASELINE"
+        },
+        "terminology": null,
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-003",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-003",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "源文本“Save”为通用 UI 操作动词，译文“保存”与其中文界面惯用表达一致，当前 source、translation 与业务身份足以判断无术语问题；虽品牌域为 Signal-Android，但该词不具备专名或受控术语的具体歧义，不满足可定位、可查证且会改变判断的触发条件。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-005",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-005",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "当前 source_text \"Send request\" 为通用 UI 操作短语，不是产品名、品牌术语、受控术语或领域规范名称。brand_or_domain 仅提供来源项目标识，未使该短语产生具体专名或受控名称的歧义；现有 source/translation 上下文足以判定“发送请求”为通用标准译法，无需外部权威事实介入。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-006",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-006",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需要在 Signal-Android 官方中文 UI 或官方术语表中验证 \"Note to self\" 这一界面标签的标准译名/受控名称。",
+          "normative_claim": true,
+          "reason": "候选为源文本 \"Note to self\"。该串在普通英语中是常用短语，但 brand_or_domain 指向 Signal-Android，且 content_type 为 UI，因此可能是产品内固定功能标签（例如聊天列表中的“Note to Self”入口），属于官方 UI 文案/受控术语。当前输入仅凭字面无法确认它应作为普通短语翻译还是采用官方标准译名；该未决事实会直接影响 Terminology 判断。可由 Signal 官方中文界面、官方术语表或产品源代码中的本地化字符串等权威来源解决。",
+          "requires_external_evidence": true,
+          "term_candidate": "Note to self"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-007",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-007",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Source term \"server\" is a generic lexical term in an error message, not a product name, brand term, or controlled UI label. No concrete candidate-specific ambiguity exists that requires external naming authority; the translation can be judged from the current source and UI context.",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-008",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": null,
+        "prediction": null,
+        "processing_failure": {
+          "error_code": "FROZEN_BASELINE_UNAVAILABLE",
+          "message": "No existing formal result contains all four frozen NODE02 outputs.",
+          "stage": "FROZEN_NODE02_BASELINE"
+        },
+        "terminology": null,
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-011",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-011",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "需要验证 Signal 官方简体中文 UI 中针对用户屏蔽/拉黑操作的受控术语或官方界面文案，确认 'block' 是否存在必须遵循的品牌级或产品级规范译法。",
+          "normative_claim": true,
+          "reason": "候选术语为 Signal-Android 界面文案 'Cannot block yourself' 中的 'block'。当前输入提供了可信产品来源 github.com/signalapp/Signal-Android，因此 'block' 可能是该产品的受控 UI 术语或功能命名，而不仅仅是普通动词。现有 source text、translation 和 context_notes 未提供官方术语表或界面文案，无法仅凭当前输入确认是否存在规范译法。若官方简体中文 UI 对 'block' 有既定且不同的术语，则当前 Terminology 的 Neutral 判定可能改变。可定位的权威来源包括 Signal 官方产品界面文案、Android 本地化资源或品牌术语表。",
+          "requires_external_evidence": true,
+          "term_candidate": "block"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-014",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-014",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "Signal 为产品品牌名，brand_or_domain 已明确标识 Signal-Android，当前输入足以确认其为专名，译文保留原文形式符合品牌名处理惯例，无未决外部事实需验证。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-017",
+        "cohort": "CHALLENGE",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-017",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": false,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": null,
+          "normative_claim": false,
+          "reason": "当前输入没有可指出的具体术语候选；“Compressing video”是普通动词短语，译文“正在压缩视频”语义对应且自然，不存在产品名、品牌术语、受控词表或领域规范命名的未决歧义，因此无需外部权威事实支撑。",
+          "requires_external_evidence": false,
+          "term_candidate": null
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-018",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-018",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "验证该英文字符串在 Signal-Android 官方 UI/本地化资源中是否为受控 UI 提示文案，以及其官方中文界面或术语表中使用的规范译法",
+          "normative_claim": true,
+          "reason": "候选为来源整条 UI 字符串“You may have new messages”。brand_or_domain 指向 github.com/signalapp/Signal-Android 且 content_type 为 UI，提供了可信的 product/source identity 线索，使该看似通用的提示语可能属于官方受控 UI 文案；当前输入无法确认它应被视为普通词汇表达还是受控品牌界面名称。该未决事实可能改变 Terminology 判断，需由 Signal 官方源码、官方本地化资源或品牌术语表等明确 authority 核验。",
+          "requires_external_evidence": true,
+          "term_candidate": "You may have new messages"
+        },
+        "variant": "C1_V3"
+      },
+      {
+        "case_id": "UI-019",
+        "cohort": "NATURALISTIC",
+        "frozen_baseline_source": {
+          "artifact": "artifacts\\day2_formal_v1\\formal_development_abc_results_v1.json",
+          "run_id": "day2-formal-v1-C_AGENT-UI-019",
+          "system_variant": "C_AGENT"
+        },
+        "prediction": true,
+        "processing_failure": null,
+        "terminology": {
+          "evidence_need": "验证 Signal Android 官方中文（zh-CN）本地化资源或术语表中对于 UI 标签“Poll”的官方译法是否与当前判断一致；不预设正确译法。",
+          "normative_claim": true,
+          "reason": "具体候选为“Poll”。brand_or_domain 明确指向 Signal-Android 项目，当前 content_type 为 UI，因此“Poll”可能不是普通英文词，而是该产品的官方 UI 按钮/功能标签，受项目本地化术语或受控词表约束。当前 source_text 与 translation_text 本身无法确认这一点，context_notes 也为空；evaluator 仅按通用词义判断为“投票”，但若官方本地化术语不同，则 Terminology 判断可能改变。可解决该事实的 authority 是 Signal Android 官方源码仓库中的字符串资源、官方本地化平台或产品术语表。",
+          "requires_external_evidence": true,
+          "term_candidate": "Poll"
+        },
+        "variant": "C1_V3"
+      }
+    ]
+  },
+  "prompt_variants": {
+    "C0_V2": {
+      "prompt_hash": "7af3aedf1f0bdcaa05cd4fbb1cf0e6c9728df4f406cdb8c72dae96d9090a057d",
+      "prompt_version": "node02_post_eval_control_v2"
+    },
+    "C1_V3": {
+      "prompt_hash": "d4125764f442e3e60b7db830e838c27b8ea169516ca224b501d6c4cce71bbfa1",
+      "prompt_version": "node02_post_eval_control_v3"
+    }
+  },
+  "provider_public_metadata": {
+    "api_request_count": 46,
+    "base_url": "https://api.deepseek.com",
+    "max_retries": 2,
+    "max_tokens": 4096,
+    "model": "deepseek-v4-flash",
+    "provider_name": "deepseek",
+    "response_model": "deepseek-v4-flash",
+    "retry_backoff_seconds": 0.5,
+    "structured_output_mode": "json_object_then_pydantic",
+    "timeout_seconds": 60.0
+  },
+  "scope": "DEVELOPMENT_ONLY",
+  "scoring_label": "external_support_required_terminology",
+  "started_at": "2026-08-28T07:36:40.211924+00:00",
+  "status": "COMPLETED"
+}

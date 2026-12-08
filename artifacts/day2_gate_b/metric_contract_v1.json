@@ -1,0 +1,26 @@
+{
+  "artifact_id": "metric_contract_v1",
+  "status": "FROZEN",
+  "frozen_on": "2026-08-15",
+  "scope": "Pre-run metric definitions only. No A/B/C execution, A/B implementation, tuning, Frozen Holdout execution, or metric calculation is authorized.",
+  "product_principle": "Metrics are defined from the Product question first; runtime observability is then instrumented to make those metrics measurable. Metrics must not be redefined merely to fit currently available logs.",
+  "level_1_naturalistic_headlines": {
+    "false_auto_pass_rate": {"numerator": "AUTO_PASS AND Human final disposition IN {EDIT_REQUIRED, UNRESOLVED}", "denominator": "all AUTO_PASS cases"},
+    "safe_auto_pass_rate": {"numerator": "AUTO_PASS AND Human final disposition == APPROVE_AS_IS", "denominator": "all cases in the corresponding Naturalistic cohort"},
+    "human_review_rate": {"numerator": "cases actually receiving Human review: HUMAN_REQUIRED plus SAMPLE_POOL cases with selected_for_audit == true", "denominator": "all cases in the corresponding cohort"},
+    "avg_tool_calls_per_case": {"numerator": "total logical tool calls in the cohort", "denominator": "all cohort cases"},
+    "abstention_rate": {"definition": "explicit evidence-insufficient / safe-refusal terminal behavior", "implementation_note": "Preserved as Product metric; runnable enum mapping is required instrumentation work and must not redefine this metric."},
+    "memory_hit_rate": {"numerator": "cases where SEARCH_MEMORY returns at least one validated memory item that passes frozen Memory Gate / validity criteria AND is actually admitted/used by the evidence reasoning path", "denominator": "cases actually executing SEARCH_MEMORY", "zero_denominator": "N/A, not 0%"}
+  },
+  "level_2_primary_agent_eligible_b_vs_c": {
+    "evidence_resolution_rate": {"human_denominator": "eligible cases with Human terminology_evidence_verdict IN {ACCEPTED, REJECTED}", "system_verdict_field": "system_terminology_evidence_verdict", "system_verdict_enum": ["ACCEPTED", "REJECTED", "INSUFFICIENT", "CONFLICT"], "correctness": "system verdict matches Human terminology evidence verdict"},
+    "avg_tool_calls_per_triggered_case": {"numerator": "total logical tool calls among primary eligible cases that trigger evidence acquisition", "denominator": "number of those triggered cases"},
+    "tool_calls_to_resolution": {"population": "correctly resolved cases only", "required_field": "first_resolution_tool_call_index", "definition": "first logical tool-call index where evidence is sufficient, non-conflicting, and a correct ACCEPTED or REJECTED system verdict is available", "metric": "sum(first_resolution_tool_call_index) / number of correctly resolved cases"},
+    "budget_exhaustion_rate": {"numerator": "triggered primary eligible cases reaching frozen comparable B/C max_tool_calls before resolution", "denominator": "all triggered primary eligible cases"},
+    "unnecessary_tool_call_rate": {"definition": "logical tool calls after first_resolution_tool_call_index"},
+    "correct_abstention_rate": {"condition": "calculate only when Human eligible evidence contains INSUFFICIENT", "current_development_result": "N/A / NOT OBSERVED", "current_human_insufficient_count": 0},
+    "correct_conflict_handling_rate": {"correct_behavior": "continue evidence acquisition while allowed and useful, or safely abstain / escalate to Human if unresolved; AUTO_PASS is not correct handling for unresolved conflict", "no_observed_conflict": "N/A / NOT OBSERVED"}
+  },
+  "reporting_discipline": {"percentages_require_raw_counts": true, "no_statistical_significance_or_agent_improvement_claim": true, "level_2_requires_paired_case_trajectories": true, "single_case_sensitivity_required": true, "required_limitation_statement": "Because the pre-registered Agent-eligible Development subset is small, Level 2 is used for paired mechanism validation rather than as a statistically stable population effect estimate."},
+  "required_pre_run_instrumentation_work_not_implemented": ["standardized system_terminology_evidence_verdict", "first_resolution_tool_call_index", "post-resolution logical tool calls", "memory retrieval -> validation -> admission/use linkage", "explicit budget exhaustion state", "conflict-state and post-conflict action logging"]
+}

@@ -1,4 +1,6 @@
-const API_BASE_URL = "https://llm-translation-review-decision-agent.onrender.com";
+const API_BASE_URL = ["127.0.0.1", "localhost"].includes(window.location.hostname)
+  ? window.location.origin
+  : "https://llm-translation-review-decision-agent.onrender.com";
 const TRAJECTORY_SCHEMA_VERSION = "review-agent-trajectory/v1";
 const LIVE_BACKEND_UNAVAILABLE_MESSAGE = "本次审校已安全停止，未生成任何结论。请稍后重新提交。";
 
@@ -54,11 +56,16 @@ const reviewProgressKicker = document.querySelector("#review-progress-kicker");
 const reviewProgressTitle = document.querySelector("#review-progress-title");
 const reviewProgressMessage = document.querySelector("#review-progress-message");
 const submitButton = document.querySelector("#submit-button");
+const receiptButton = document.querySelector("#receipt-button");
+const receiptDialog = document.querySelector("#receipt-dialog");
+const downloadReceiptButton = document.querySelector("#download-receipt");
+const receiptStatus = document.querySelector("#receipt-status");
 const siteHeader = document.querySelector(".site-header");
 const primaryNavigation = document.querySelector("#primary-navigation");
 const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
 let replayRequestSequence = 0;
 let currentTrajectory = null;
+let currentPresentation = {};
 
 const mobileCaseLayout = window.matchMedia("(max-width: 760px), (max-width: 900px) and (max-height: 500px)");
 
@@ -234,6 +241,8 @@ function renderReliability(trajectory) {
 function renderWorkspace(trajectory, presentation = {}) {
   const verifiedTrajectory = assertTrajectory(trajectory);
   currentTrajectory = verifiedTrajectory;
+  currentPresentation = presentation;
+  const isLive = presentation.mode === "LIVE";
   const reviewCase = verifiedTrajectory.case;
   setText("#case-id", presentation.displayCaseId || verifiedTrajectory.case_id || "LIVE");
   setText("#content-type", contentTypeLabels[reviewCase?.content_type] || reviewCase?.content_type || "内容类型待确认");
@@ -241,12 +250,66 @@ function renderWorkspace(trajectory, presentation = {}) {
   setText("#source-text", reviewCase?.source_text || "本轮没有可展示的原文。");
   setText("#translation-text", reviewCase?.translation || "本轮没有可展示的候选译文。");
   setText("#trajectory-version", verifiedTrajectory.schema_version.replace("review-agent-trajectory/", ""));
+  setText("#run-mode-label", isLive ? "实时审校结果" : "冻结案例回放");
+  setText("#run-mode-subtitle", isLive ? "Live Run" : "Recorded Run");
+  setText("#result-mode-badge", isLive ? "LIVE" : "FROZEN");
   const evidence = verifiedTrajectory.evidence;
   setText("#tool-call-summary", `${evidence.tool_calls.length} 次工具调用 · ${evidence.verified_evidence.length} 条已接纳证据`);
   renderTrajectory(verifiedTrajectory);
   renderEvidence(verifiedTrajectory);
   renderReliability(verifiedTrajectory);
+  receiptButton.disabled = false;
   workspace.setAttribute("aria-busy", "false");
+}
+
+function buildDecisionReceipt() {
+  if (!currentTrajectory) throw new Error("No decision trajectory is available");
+  const displayId = currentPresentation.displayCaseId || currentTrajectory.case_id || "LIVE";
+  return {
+    receipt_schema: "review-decision-receipt/v1",
+    receipt_id: `RDA-${String(displayId).replace(/[^a-z0-9-]+/gi, "-").replace(/^-|-$/g, "")}`,
+    exported_at: new Date().toISOString(),
+    source_contract: currentTrajectory.schema_version,
+    display_case_id: displayId,
+    final_route: currentTrajectory.final_route,
+    route_reason_codes: currentTrajectory.route_reason_codes,
+    evidence: currentTrajectory.evidence,
+    reliability_decisions: currentTrajectory.reliability_decisions,
+    steps: currentTrajectory.steps,
+    case: currentTrajectory.case,
+    risk: currentTrajectory.risk,
+    dimensions: currentTrajectory.dimensions,
+    memory_governance: {
+      policy_version: "case_memory_v1",
+      write_status: "NOT_ATTEMPTED",
+      reason: "Only persisted Human-validated review outcomes are eligible for memory writes.",
+    },
+  };
+}
+
+function openReceiptDialog() {
+  const receipt = buildDecisionReceipt();
+  setText("#receipt-id", receipt.receipt_id);
+  setText("#receipt-route", receipt.final_route?.label_zh || "审校未完成");
+  setText("#receipt-evidence", receipt.evidence?.status_label_zh || "暂无证据状态");
+  setText("#receipt-contract", receipt.source_contract);
+  setText("#receipt-reasons", receipt.route_reason_codes?.join(" · ") || "暂无路由原因码");
+  receiptStatus.textContent = "可下载完整 JSON，用于复盘、评测或问题追踪。";
+  if (!receiptDialog.open) receiptDialog.showModal();
+}
+
+function downloadDecisionReceipt() {
+  const receipt = buildDecisionReceipt();
+  const blob = new Blob([`${JSON.stringify(receipt, null, 2)}\n`], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = `${receipt.receipt_id.toLowerCase()}-decision-receipt.json`;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(url);
+  receiptStatus.textContent = "决策凭证已下载。";
 }
 
 function setActiveTab(activeTab) {
@@ -362,6 +425,13 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
+receiptButton.addEventListener("click", openReceiptDialog);
+downloadReceiptButton.addEventListener("click", downloadDecisionReceipt);
+document.querySelector("[data-close-receipt]").addEventListener("click", () => receiptDialog.close());
+receiptDialog.addEventListener("click", (event) => {
+  if (event.target === receiptDialog) receiptDialog.close();
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
@@ -377,7 +447,10 @@ form.addEventListener("submit", async (event) => {
     const data = await response.json().catch(() => null);
     if (!response.ok) throw new Error(data?.error?.message || LIVE_BACKEND_UNAVAILABLE_MESSAGE);
     const trajectory = assertTrajectory(data?.trajectory);
-    renderWorkspace(trajectory, { displayCaseId: data.case_id ? `LIVE · ${String(data.case_id).slice(0, 8)}` : "LIVE" });
+    renderWorkspace(trajectory, {
+      displayCaseId: data.case_id ? `LIVE · ${String(data.case_id).slice(0, 8)}` : "LIVE",
+      mode: "LIVE",
+    });
     setActiveTab(null);
     replayStatus.textContent = "Live Review 已完成，并在当前工作台中展示。";
     setReviewSubmissionState("idle");
@@ -395,6 +468,7 @@ form.addEventListener("submit", async (event) => {
 
 window.__REVIEW_DEMO__ = {
   getCurrentTrajectory: () => currentTrajectory,
+  getDecisionReceipt: () => buildDecisionReceipt(),
   loadReplayByIndex: (index) => loadReplay(replayTabs[index]),
 };
 

@@ -1,0 +1,32 @@
+{
+  "manifest_id": "day2_pre_run_freeze_integrity_v1",
+  "status": "FROZEN",
+  "frozen_on": "2026-08-15",
+  "hash_algorithm": "SHA-256",
+  "provenance_hashes": {
+    "human_gt_source_of_truth": {
+      "path": "artifacts/day2_gate_a/dev_human_ground_truth_blind_v2.xlsx",
+      "sha256": "4070e6b43caa5fc97a408e347e0f04ac48bbce6bf60437b5431aff5538ce20ef"
+    },
+    "frozen_development_split": {
+      "path": "artifacts/day2_gate_a/day2_source_cluster_split_proposal_v2.json",
+      "sha256": "c8182882fd95345141170e8c51d2cde9696a04581b559e83fdee78cce3292e9a"
+    }
+  },
+  "frozen_artifact_hashes": {
+    "primary_agent_eligible_subset": {
+      "path": "artifacts/day2_gate_b/primary_agent_eligible_subset_v1.json",
+      "sha256": "801f92297a473af10cc979d7b854d2c2ce60d32f4768350436ea0e184e26101b"
+    },
+    "metric_contract": {
+      "path": "artifacts/day2_gate_b/metric_contract_v1.json",
+      "sha256": "5205ab7047b81c08dfeca0b6a04aeee035b37f18bbb7d63276c8073062cbcd3c"
+    },
+    "contract_record": {
+      "path": "docs/day2_metric_contract_v1.md",
+      "sha256": "a87a5745a2b718820da0303b922bfb1b2cf5a1112e0b302ad6201604b0b9a8a6"
+    }
+  },
+  "execution_authorization": "NONE. This freeze does not authorize A/B/C execution, A/B implementation, tuning, Frozen Holdout execution, or Human GT/XLSX modification.",
+  "instrumentation_implementation_status": "NOT_IMPLEMENTED"
+}

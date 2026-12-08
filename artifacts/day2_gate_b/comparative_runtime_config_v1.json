@@ -1,0 +1,15 @@
+{
+  "artifact_id": "comparative_runtime_config_v1",
+  "status": "FROZEN",
+  "frozen_on": "2026-08-16",
+  "scope": "Non-secret comparative runtime request configuration for A/B/C. API credentials are supplied only at runtime through DEEPSEEK_API_KEY and are never represented here.",
+  "provider": "deepseek",
+  "adapter": "review_triage.providers.deepseek.DeepSeekProvider",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-v4-flash",
+  "request": {"response_format": "json_object", "stream": false, "max_tokens": 4096, "temperature": "OMITTED_BY_ADAPTER", "top_p": "OMITTED_BY_ADAPTER", "presence_penalty": "OMITTED_BY_ADAPTER", "frequency_penalty": "OMITTED_BY_ADAPTER"},
+  "timeout_policy": {"timeout_seconds": 60.0},
+  "retry_backoff_policy": {"max_retries": 2, "retry_backoff_seconds": 0.5, "retryable_http_statuses": [429, 500, 502, 503, 504], "retryable_transport_failures": ["timeout", "request_error", "empty_content"], "schema_mismatch": "fail_closed_without_adapter_retry"},
+  "comparability_rule": "A/B/C must construct DeepSeekProvider with these non-secret values. A technical retry never counts as a logical LLM judgment or logical evidence tool action.",
+  "config_sha256_excluding_self": "24c1d51f1981af95503d759fd5841fae1437b86a69e7c25532382a20eee30321"
+}

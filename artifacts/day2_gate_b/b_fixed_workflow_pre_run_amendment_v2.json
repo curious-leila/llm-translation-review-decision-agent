@@ -1,0 +1,16 @@
+{
+  "artifact_id": "b_fixed_workflow_pre_run_amendment_v2",
+  "status": "FROZEN_PRE_RUN_REPAIR",
+  "frozen_on": "2026-08-16",
+  "amends": "artifacts/day2_gate_b/b_fixed_workflow_contract_v1.json",
+  "scope": "Availability-only amendment. It does not change B's fixed/non-adaptive definition, query construction, early-stop guardrail, fail-closed behavior, four-call maximum cap, NODE ownership, prompt, policy, or routing semantics.",
+  "availability_binding": "artifacts/day2_gate_b/tool_availability_manifest_v2.json",
+  "fixed_plan_rule": "Build all four v1 query strings before the first result. Execute only those slots whose tool is available in the frozen shared environment, retaining their original order. No result may rewrite a query, add a slot, or replan.",
+  "effective_executable_sequence": [
+    {"slot_from_v1": 1, "action": "SEARCH_OFFICIAL_DOCS", "query": "official_q1"},
+    {"slot_from_v1": 4, "action": "SEARCH_OFFICIAL_DOCS", "query": "official_q2"}
+  ],
+  "budget": {"max_logical_tool_calls": 4, "unavailable_tools_count_as_call": false, "effective_available_slots": 2},
+  "comparability": "C receives exactly the same frozen available tool set. C may adaptively choose or rewrite queries within that set; B follows only its precomputed sequence.",
+  "amendment_sha256_excluding_self": "6896dbe64c386d0b22977df72fb6eff7e443c2eb633048a714e67f7ee1e8cc79"
+}

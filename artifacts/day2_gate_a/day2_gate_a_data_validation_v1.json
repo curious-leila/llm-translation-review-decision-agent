@@ -1,0 +1,22 @@
+{
+  "validation_id": "day2_gate_a_data_validation_v1",
+  "status": "PASS",
+  "source_workbook": {
+    "row_count": 95,
+    "column_count": 7
+  },
+  "blind_gt_csv_round_trip": {
+    "row_count": 26,
+    "column_count": 18,
+    "forbidden_columns_present": [],
+    "candidate_translations_populated": 0,
+    "human_ground_truth_rows_populated": 0
+  },
+  "leakage_checks": {
+    "every_eligible_source_assigned_once": true,
+    "cluster_cross_partition_leakage_count": 0,
+    "exact_source_fingerprint_cross_partition_leakage_count": 0,
+    "holdout_ground_truth_created": false,
+    "holdout_candidate_translation_created": false
+  }
+}

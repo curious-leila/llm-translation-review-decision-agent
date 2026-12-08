@@ -1,0 +1,16 @@
+{
+  "artifact_id": "a_llm_only_baseline_contract_v1",
+  "status": "FROZEN_AND_RUNNABLE",
+  "frozen_on": "2026-08-16",
+  "scope": "A semantics and minimal runner. Formal A/B/C execution, tuning, Holdout, and Human GT/XLSX changes remain unauthorized.",
+  "baseline": {"name": "A", "definition": "Single-LLM Judge + Deterministic Safety Wrapper", "logical_llm_calls_per_case": 1, "llm_authority": "signals only; never release authority"},
+  "pre_evidence_inputs": ["case_id audit identity", "source_text", "translation (frozen candidate)", "content_type", "brand_or_domain", "context_notes copied verbatim", "source_language", "target_locale"],
+  "excluded_inputs_and_capabilities": ["Human GT/evidence verdicts", "B/C results", "Holdout data", "tools", "memory", "external evidence", "Agent loop", "self-critique", "regeneration"],
+  "single_output": {"case_risk": ["HIGH", "MEDIUM", "LOW", "INSUFFICIENT_CONTEXT"], "four_severity_values": ["Neutral", "Minor", "Major", "Critical"], "external_support_flags": ["terminology.requires_external_evidence", "accuracy.unresolved_external_support", "locale.unresolved_external_support", "audience.unresolved_external_support"], "audit_fields": ["q1", "q2", "notes", "model_reported_sources", "dimension details"]},
+  "shared_route_mapping": {"reliability_policy_id": "reliability_policy_en_zh_v1", "aggregation_rule_version": "route_aggregation_v1", "external_evidence": "synthetic INSUFFICIENT + ABSTAIN TerminologyEvidenceState -> HUMAN_VERIFY -> HUMAN_REQUIRED", "other_unresolved_support": "HUMAN_VERIFY", "blocking_severity": ["Major", "Critical"], "final_routes": ["AUTO_PASS", "SAMPLE_POOL", "HUMAN_REQUIRED"]},
+  "provider_config_artifact": "artifacts/day2_gate_b/comparative_runtime_config_v1.json",
+  "prompt": "prompts/day2_baselines/prompt_a_llm_only_judge_v1.md",
+  "implementation_binding": {"runner": "review_triage.day2_baselines.LLMOnlyBaselineRunner", "provider_factory": "review_triage.day2_baselines.create_comparative_deepseek_provider", "technical_failure": "A_TECHNICAL_FAILURE_FAIL_CLOSED -> HUMAN_REQUIRED"},
+  "open_03_status": "CLOSED — runnable single-call A with explicit shared fail-closed mapping.",
+  "open_evaluation_decisions": []
+}

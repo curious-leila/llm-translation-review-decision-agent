@@ -4,20 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="对 AI 译文进行风险审校、按需查证外部证据，并决定自动通过、抽样复核或人工复核的 Review Decision Agent。">
-  <title>面向大模型译文的审校决策Agent</title>
+  <meta name="theme-color" content="#f7f4ed">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Review Decision Agent｜AI 产品作品">
+  <meta property="og:description" content="一个可追溯、会弃权、由人工确认后才学习的译文审校决策 Agent。">
+  <title>Review Decision Agent｜AI 产品作品</title>
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=mobile-case-picker-v5">
+  <link rel="stylesheet" href="./styles.css?v=decision-receipt-v1">
 </head>
 <body>
+  <a class="skip-link" href="#workspace">跳到决策工作台</a>
   <header class="site-header">
     <div class="site-header-inner shell">
       <a class="wordmark" href="#top" aria-label="返回页面顶部">REVIEW DECISION AGENT</a>
       <nav id="primary-navigation" class="primary-nav" aria-label="主导航">
-        <a class="nav-pill nav-pill-yellow is-active" href="#workspace" aria-current="page">产品演示</a>
-        <a class="nav-pill nav-pill-blue" href="#cases">案例回放</a>
+        <a class="nav-pill nav-pill-yellow is-active" href="#workspace" aria-current="page">决策工作台</a>
+        <a class="nav-pill nav-pill-blue" href="#control-plane">设计原则</a>
         <button class="nav-pill nav-pill-mint" type="button" data-open-live>开始审校</button>
       </nav>
       <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="打开主导航" aria-expanded="false" aria-controls="primary-navigation">
@@ -34,6 +39,12 @@
         <p class="eyebrow hero-eyebrow">面向大模型译文的审校决策Agent</p>
         <h1 id="page-title"><span class="hero-title-line">让每条译文，</span><span class="hero-title-line">走到合适的审校路径</span></h1>
         <p class="hero-subtitle">不是再做一次翻译，而是判断：自动通过、抽样复核，还是交给人工</p>
+        <ul class="hero-proof" aria-label="项目工程与产品能力摘要">
+          <li><strong>230+</strong><span>自动化回归测试</span></li>
+          <li><strong>4 维</strong><span>质量风险分诊</span></li>
+          <li><strong>Fail closed</strong><span>异常默认转人工</span></li>
+          <li><strong>Human-validated</strong><span>人审后才写记忆</span></li>
+        </ul>
       </div>
       <div class="hero-live-cta">
         <p class="hero-live-label"><span aria-hidden="true"></span>在线 Review Agent</p>
@@ -53,7 +64,10 @@
           <p class="eyebrow">HOW THE AGENT WORKS</p>
           <h2 id="workspace-title">直接看 Agent 如何做出审校决策</h2>
         </div>
-        <p class="truth-note">真实运行回放 · 点击切换案例</p>
+        <div class="workbench-actions">
+          <p class="truth-note">真实运行回放 · 点击切换案例</p>
+          <button id="receipt-button" class="receipt-button" type="button" disabled>查看决策凭证</button>
+        </div>
       </div>
 
       <div class="case-workspace-card">
@@ -105,8 +119,8 @@
             </div>
           </div>
           <footer class="panel-footer">
-            <span>冻结案例回放</span>
-            <span>Recorded Run</span>
+            <span id="run-mode-label">冻结案例回放</span>
+            <span id="run-mode-subtitle">Recorded Run</span>
           </footer>
         </article>
 
@@ -127,7 +141,7 @@
         <article class="workspace-panel outcome-panel" aria-labelledby="outcome-panel-title">
           <header class="panel-header">
             <div><span class="panel-number">03</span><h3 id="outcome-panel-title">审校结论与可信证据</h3></div>
-            <span class="frozen-badge">FROZEN</span>
+            <span id="result-mode-badge" class="frozen-badge">FROZEN</span>
           </header>
           <div class="panel-body outcome-body">
             <section id="route-card" class="route-card" aria-labelledby="route-title">
@@ -156,6 +170,34 @@
           </footer>
         </article>
         </div>
+      </div>
+    </section>
+
+    <section id="control-plane" class="control-plane shell" aria-labelledby="control-plane-heading">
+      <header class="section-intro">
+        <p class="eyebrow">AGENT CONTROL PLANE</p>
+        <h2 id="control-plane-heading">真正的 Agent 产品，不只展示答案，还要管理自主权。</h2>
+        <p>我把取证、判断、放行与学习拆成四个可审计的权限层，每一层都有明确的停止条件。</p>
+      </header>
+      <div class="control-grid">
+        <article class="control-card control-card-blue">
+          <p class="control-index">01 · EVIDENCE FIREWALL</p>
+          <h3>检索命中，不等于可信证据</h3>
+          <p>候选必须同时通过来源资格、上下文相关性、规范性支持与充分性判断，模型不能自行放宽准入。</p>
+          <span>受控工具 · 调用预算 · 确定性停止</span>
+        </article>
+        <article class="control-card control-card-mint">
+          <p class="control-index">02 · VALIDATED MEMORY</p>
+          <h3>系统可以学习，但不能自我污染</h3>
+          <p>只有已落库的人审结果才有资格写入案例记忆；未解决结论、冻结评测集、重复或冲突案例会被拦截或标记。</p>
+          <span>Human validated · 去重 · 冲突追踪</span>
+        </article>
+        <article class="control-card control-card-yellow">
+          <p class="control-index">03 · EVALS & RECEIPTS</p>
+          <h3>每个结论都能回答“凭什么”</h3>
+          <p>风险、四维审校、工具调用、证据准入、可靠性授权与最终路由被收进同一份可导出的决策凭证。</p>
+          <span>版本化 Prompt · 轨迹回放 · 失败可见</span>
+        </article>
       </div>
     </section>
 
@@ -227,7 +269,29 @@
     </div>
   </dialog>
 
+  <dialog id="receipt-dialog" aria-labelledby="receipt-heading">
+    <div class="dialog-shell receipt-dialog-shell">
+      <header class="dialog-header">
+        <div><p class="eyebrow">DECISION RECEIPT</p><h2 id="receipt-heading">可审计决策凭证</h2></div>
+        <button class="dialog-close" type="button" data-close-receipt aria-label="关闭决策凭证">关闭</button>
+      </header>
+      <p class="dialog-intro">这份凭证由当前后端事实映射生成，不在浏览器里重新推断风险或路由。</p>
+      <dl class="receipt-summary">
+        <div><dt>凭证 ID</dt><dd id="receipt-id">—</dd></div>
+        <div><dt>最终路径</dt><dd id="receipt-route">—</dd></div>
+        <div><dt>证据状态</dt><dd id="receipt-evidence">—</dd></div>
+        <div><dt>轨迹契约</dt><dd id="receipt-contract">—</dd></div>
+        <div class="receipt-wide"><dt>路由原因</dt><dd id="receipt-reasons">—</dd></div>
+        <div class="receipt-wide"><dt>记忆写入</dt><dd>未执行 · 只有完成并落库的人审结果才有资格写入 case_memory_v1</dd></div>
+      </dl>
+      <div class="receipt-actions">
+        <p id="receipt-status" role="status" aria-live="polite">可下载完整 JSON，用于复盘、评测或问题追踪。</p>
+        <button id="download-receipt" class="primary-button" type="button">下载完整 JSON</button>
+      </div>
+    </div>
+  </dialog>
+
   <noscript><p class="noscript">请启用 JavaScript 以切换四个冻结案例或运行在线审校。</p></noscript>
-  <script src="./app.js?v=mobile-case-picker-v5" defer></script>
+  <script src="./app.js?v=decision-receipt-v1" defer></script>
 </body>
 </html>

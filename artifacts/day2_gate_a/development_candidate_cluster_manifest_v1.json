@@ -1,0 +1,1436 @@
+{
+  "manifest_id": "development_candidate_cluster_manifest_v1",
+  "status": "FROZEN-CANDIDATE",
+  "generated_on": "2026-08-14",
+  "source_corpus_raw_file_sha256": "09eff00ea97eb1241273fa3450f3c34d6f36cc17eec259d6fdfc2c687f27375f",
+  "source_text_canonicalization_id": "source_text_canonicalization_v1",
+  "eligible_source_count": 76,
+  "cluster_count": 20,
+  "content_type_distribution": {
+    "MARKETING": 25,
+    "CUSTOMER_SUPPORT": 13,
+    "UI": 38
+  },
+  "ambiguous_cluster_count": 0,
+  "ambiguous_clusters": [],
+  "cluster_summaries": [
+    {
+      "inferred_cluster": "domain:brooklinen.com",
+      "eligible_source_count": 3,
+      "content_type_distribution": {
+        "MARKETING": 3
+      },
+      "case_ids": [
+        "MKT-020",
+        "MKT-021",
+        "MKT-022"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "domain:docs.github.com",
+      "eligible_source_count": 1,
+      "content_type_distribution": {
+        "CUSTOMER_SUPPORT": 1
+      },
+      "case_ids": [
+        "CS-012"
+      ],
+      "excluded_same_family_source_ids": [
+        "CS-013"
+      ],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "domain:drinkolipop.com",
+      "eligible_source_count": 2,
+      "content_type_distribution": {
+        "MARKETING": 2
+      },
+      "case_ids": [
+        "MKT-023",
+        "MKT-024"
+      ],
+      "excluded_same_family_source_ids": [
+        "MKT-025"
+      ],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "domain:framer.com",
+      "eligible_source_count": 2,
+      "content_type_distribution": {
+        "MARKETING": 2
+      },
+      "case_ids": [
+        "MKT-008",
+        "MKT-009"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "domain:linear.app",
+      "eligible_source_count": 2,
+      "content_type_distribution": {
+        "MARKETING": 2
+      },
+      "case_ids": [
+        "MKT-019",
+        "MKT-029"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "domain:nativecos.com",
+      "eligible_source_count": 3,
+      "content_type_distribution": {
+        "MARKETING": 3
+      },
+      "case_ids": [
+        "MKT-026",
+        "MKT-027",
+        "MKT-028"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "domain:paypal.com",
+      "eligible_source_count": 7,
+      "content_type_distribution": {
+        "CUSTOMER_SUPPORT": 7
+      },
+      "case_ids": [
+        "CS-001",
+        "CS-004",
+        "CS-006",
+        "CS-008",
+        "CS-009",
+        "CS-010",
+        "CS-011"
+      ],
+      "excluded_same_family_source_ids": [
+        "CS-002",
+        "CS-003",
+        "CS-005",
+        "CS-007"
+      ],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "domain:ritual.com",
+      "eligible_source_count": 1,
+      "content_type_distribution": {
+        "MARKETING": 1
+      },
+      "case_ids": [
+        "MKT-031"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "eligible_source_count": 10,
+      "content_type_distribution": {
+        "UI": 10
+      },
+      "case_ids": [
+        "UI-034",
+        "UI-035",
+        "UI-036",
+        "UI-037",
+        "UI-039",
+        "UI-040",
+        "UI-041",
+        "UI-042",
+        "UI-043",
+        "UI-044"
+      ],
+      "excluded_same_family_source_ids": [
+        "UI-038"
+      ],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "eligible_source_count": 11,
+      "content_type_distribution": {
+        "UI": 11
+      },
+      "case_ids": [
+        "UI-022",
+        "UI-023",
+        "UI-024",
+        "UI-025",
+        "UI-026",
+        "UI-027",
+        "UI-028",
+        "UI-029",
+        "UI-031",
+        "UI-032",
+        "UI-033"
+      ],
+      "excluded_same_family_source_ids": [
+        "UI-030"
+      ],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "eligible_source_count": 17,
+      "content_type_distribution": {
+        "UI": 17
+      },
+      "case_ids": [
+        "UI-001",
+        "UI-003",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-010",
+        "UI-011",
+        "UI-013",
+        "UI-014",
+        "UI-015",
+        "UI-016",
+        "UI-017",
+        "UI-018",
+        "UI-019",
+        "UI-020",
+        "UI-021"
+      ],
+      "excluded_same_family_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "huggingface:space:Jayanth-MKV/customer-support-intent-classification:file:app.py",
+      "eligible_source_count": 5,
+      "content_type_distribution": {
+        "CUSTOMER_SUPPORT": 5
+      },
+      "case_ids": [
+        "CS-014",
+        "CS-015",
+        "CS-016",
+        "CS-018",
+        "CS-019"
+      ],
+      "excluded_same_family_source_ids": [
+        "CS-017"
+      ],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "producthunt:product:co-present",
+      "eligible_source_count": 1,
+      "content_type_distribution": {
+        "MARKETING": 1
+      },
+      "case_ids": [
+        "MKT-012"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "producthunt:product:deskmat-for-mac",
+      "eligible_source_count": 1,
+      "content_type_distribution": {
+        "MARKETING": 1
+      },
+      "case_ids": [
+        "MKT-015"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "producthunt:product:eqk-eq-with-ai",
+      "eligible_source_count": 1,
+      "content_type_distribution": {
+        "MARKETING": 1
+      },
+      "case_ids": [
+        "MKT-018"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "producthunt:product:jam-pod",
+      "eligible_source_count": 2,
+      "content_type_distribution": {
+        "MARKETING": 2
+      },
+      "case_ids": [
+        "MKT-013",
+        "MKT-014"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "producthunt:product:mentalhappy",
+      "eligible_source_count": 2,
+      "content_type_distribution": {
+        "MARKETING": 2
+      },
+      "case_ids": [
+        "MKT-016",
+        "MKT-017"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "producthunt:product:nudge-26",
+      "eligible_source_count": 1,
+      "content_type_distribution": {
+        "MARKETING": 1
+      },
+      "case_ids": [
+        "MKT-010"
+      ],
+      "excluded_same_family_source_ids": [
+        "MKT-011"
+      ],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "producthunt:product:recordmeeting",
+      "eligible_source_count": 2,
+      "content_type_distribution": {
+        "MARKETING": 2
+      },
+      "case_ids": [
+        "MKT-006",
+        "MKT-007"
+      ],
+      "excluded_same_family_source_ids": [],
+      "review_status": "CLEAR"
+    },
+    {
+      "inferred_cluster": "producthunt:product:velo-4",
+      "eligible_source_count": 2,
+      "content_type_distribution": {
+        "MARKETING": 2
+      },
+      "case_ids": [
+        "MKT-001",
+        "MKT-002"
+      ],
+      "excluded_same_family_source_ids": [
+        "MKT-003"
+      ],
+      "review_status": "CLEAR"
+    }
+  ],
+  "cases": [
+    {
+      "corpus_id": "MKT-001",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/velo-4",
+      "source_text_fingerprint_sha256": "e899355702fdd3e9056fa2eddd11dd2aa5178edd19c95511fc7286b6bd52eb32",
+      "brand_or_domain": "producthunt.com/products/velo-4",
+      "inferred_cluster": "producthunt:product:velo-4",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "MKT-003"
+      ]
+    },
+    {
+      "corpus_id": "MKT-002",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/velo-4",
+      "source_text_fingerprint_sha256": "19dd7d4c653690b73677bb9197069cfdb1c85450af1f4bc39ca6bb15091302ee",
+      "brand_or_domain": "producthunt.com/products/velo-4",
+      "inferred_cluster": "producthunt:product:velo-4",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "MKT-003"
+      ]
+    },
+    {
+      "corpus_id": "MKT-006",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/recordmeeting",
+      "source_text_fingerprint_sha256": "d28fada7c171f5bdf09ecb4dca38ab6e505cbdbe5c92cc794b3b88047a26a065",
+      "brand_or_domain": "producthunt.com/products/recordmeeting",
+      "inferred_cluster": "producthunt:product:recordmeeting",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-007",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/recordmeeting",
+      "source_text_fingerprint_sha256": "4681ae2646f4eee65adf190938f723e41ef7dd0996c4e7661053ed5cf945e785",
+      "brand_or_domain": "producthunt.com/products/recordmeeting",
+      "inferred_cluster": "producthunt:product:recordmeeting",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-008",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.framer.com/?utm_source=producthunt&utm_medium=paid&utm_campaign=agents&utm_content=display&dub_id=BjhwsPIoyrHcStLH&ref=ph_home",
+      "source_text_fingerprint_sha256": "ea56bc1dcd9389ea94d8d721aa6e0a2fa4bfbaf54997571cd3b99a949a826659",
+      "brand_or_domain": "framer.com",
+      "inferred_cluster": "domain:framer.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-009",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.framer.com/?utm_source=producthunt&utm_medium=paid&utm_campaign=agents&utm_content=display&dub_id=BjhwsPIoyrHcStLH&ref=ph_home",
+      "source_text_fingerprint_sha256": "e30c02b3866204bb374c704af2f1fcb7a6d002596ddf0b986e4b94cc2f0ca17d",
+      "brand_or_domain": "framer.com",
+      "inferred_cluster": "domain:framer.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-010",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/nudge-26",
+      "source_text_fingerprint_sha256": "ceaf740d81ef260702a6af25ee0acfec2f4a495056e6b233325d2a328683a9ce",
+      "brand_or_domain": "producthunt.com/products/nudge-26",
+      "inferred_cluster": "producthunt:product:nudge-26",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "MKT-011"
+      ]
+    },
+    {
+      "corpus_id": "MKT-012",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/co-present",
+      "source_text_fingerprint_sha256": "cc8a2c80aa569a42074eb414fbc2eaac725e8ebc10fb6ff96b22bbd3c077e96e",
+      "brand_or_domain": "producthunt.com/products/co-present",
+      "inferred_cluster": "producthunt:product:co-present",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-013",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/jam-pod",
+      "source_text_fingerprint_sha256": "c032fba0f79ae700e0ea39ae304f0d4051d0894683bdf533af7024788b26a2db",
+      "brand_or_domain": "producthunt.com/products/jam-pod",
+      "inferred_cluster": "producthunt:product:jam-pod",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-014",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/jam-pod",
+      "source_text_fingerprint_sha256": "f0df62e91e2b8ba91931b67f294fbdfb55635c99483ac0984eac972495970836",
+      "brand_or_domain": "producthunt.com/products/jam-pod",
+      "inferred_cluster": "producthunt:product:jam-pod",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-015",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/deskmat-for-mac",
+      "source_text_fingerprint_sha256": "6769f4a66863202734f01e47d63fbbc82921c964886a7f9ff52003a190254f57",
+      "brand_or_domain": "producthunt.com/products/deskmat-for-mac",
+      "inferred_cluster": "producthunt:product:deskmat-for-mac",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-016",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/mentalhappy",
+      "source_text_fingerprint_sha256": "768449a0ecd84ae746fa55c06e9785e066b5af1487a5f378c999e13ad5282eef",
+      "brand_or_domain": "producthunt.com/products/mentalhappy",
+      "inferred_cluster": "producthunt:product:mentalhappy",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-017",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/mentalhappy",
+      "source_text_fingerprint_sha256": "fdc86da84696c4457248763efe2d9000001f3f233960143cb31d5861889d98d2",
+      "brand_or_domain": "producthunt.com/products/mentalhappy",
+      "inferred_cluster": "producthunt:product:mentalhappy",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-018",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.producthunt.com/products/eqk-eq-with-ai",
+      "source_text_fingerprint_sha256": "61ec70f68373e97ea11bbc3b79d24082a4b7bcc06a49fc5ce345f8f28c847a39",
+      "brand_or_domain": "producthunt.com/products/eqk-eq-with-ai",
+      "inferred_cluster": "producthunt:product:eqk-eq-with-ai",
+      "cluster_reason": "Same Product Hunt product page is one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-019",
+      "content_type": "MARKETING",
+      "source_ref": "https://linear.app/customers/boom",
+      "source_text_fingerprint_sha256": "417f83e3841a59a57e4e586cd8f09f8b54e837cbf10f141c314326f2e15ce8ee",
+      "brand_or_domain": "linear.app",
+      "inferred_cluster": "domain:linear.app",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-020",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.brooklinen.com/",
+      "source_text_fingerprint_sha256": "a7e3aecf57b169bf09c14ad5f653b85f77bdca587dbbfe192ec4e5eec8956ba1",
+      "brand_or_domain": "brooklinen.com",
+      "inferred_cluster": "domain:brooklinen.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-021",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.brooklinen.com/",
+      "source_text_fingerprint_sha256": "71d52e0345047108de393e63e2358c03d3a286c08b2c2039a2256d9354d22739",
+      "brand_or_domain": "brooklinen.com",
+      "inferred_cluster": "domain:brooklinen.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-022",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.brooklinen.com/products/cool-tencel-core-sheet-set?variant=43508117110874",
+      "source_text_fingerprint_sha256": "f1ffa6456c718fcfe9d0a03ec24da08e53da7fc3f8a98605163eaec1fd35bc28",
+      "brand_or_domain": "brooklinen.com",
+      "inferred_cluster": "domain:brooklinen.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-023",
+      "content_type": "MARKETING",
+      "source_ref": "https://drinkolipop.com/",
+      "source_text_fingerprint_sha256": "805ff954ee59eb9bd5dad3d597889f362a7db56c62284d1b491620ff41729bcd",
+      "brand_or_domain": "drinkolipop.com",
+      "inferred_cluster": "domain:drinkolipop.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "MKT-025"
+      ]
+    },
+    {
+      "corpus_id": "MKT-024",
+      "content_type": "MARKETING",
+      "source_ref": "https://drinkolipop.com/",
+      "source_text_fingerprint_sha256": "1df1043bae4633ed6632fdca3525a1a95b0dfa8ed2f0be226536a468da7450fe",
+      "brand_or_domain": "drinkolipop.com",
+      "inferred_cluster": "domain:drinkolipop.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "MKT-025"
+      ]
+    },
+    {
+      "corpus_id": "MKT-026",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.nativecos.com/",
+      "source_text_fingerprint_sha256": "120ec53b9051eb6e2f3af827adc7250c503912de8ce551143ccd490655a1d1fb",
+      "brand_or_domain": "nativecos.com",
+      "inferred_cluster": "domain:nativecos.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-027",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.nativecos.com/pages/about-us",
+      "source_text_fingerprint_sha256": "2ab6e1be690e37f45b681d15bb46ab65c639ac06229cf99e257e9a6f2b3121f3",
+      "brand_or_domain": "nativecos.com",
+      "inferred_cluster": "domain:nativecos.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-028",
+      "content_type": "MARKETING",
+      "source_ref": "https://www.nativecos.com/products/dry-shampoo?variant=47980252168366",
+      "source_text_fingerprint_sha256": "c5cd2ca56f03ab6b8888de66288ccb2b019fc66e5f651f484a1a54dd5bca6d51",
+      "brand_or_domain": "nativecos.com",
+      "inferred_cluster": "domain:nativecos.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-029",
+      "content_type": "MARKETING",
+      "source_ref": "https://linear.app/now/code-intelligence-for-linear-agent",
+      "source_text_fingerprint_sha256": "c539cdc1ed52f7364e738effda467597ab1235eb8ffcf3b21080bcf932aee256",
+      "brand_or_domain": "linear.app",
+      "inferred_cluster": "domain:linear.app",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "MKT-031",
+      "content_type": "MARKETING",
+      "source_ref": "https://ritual.com/products/omega-3-dha-epa",
+      "source_text_fingerprint_sha256": "3e6967f4ef38ebe3880865092a0c926a68f5539bd1e3b3b74bd2efa57fa6c71a",
+      "brand_or_domain": "ritual.com",
+      "inferred_cluster": "domain:ritual.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": []
+    },
+    {
+      "corpus_id": "CS-001",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/how-do-i-open-a-dispute-with-a-seller-help160",
+      "source_text_fingerprint_sha256": "7077996e037676ab995e9b6678c58315ec83e88cb5cfb74d9de7041818433619",
+      "brand_or_domain": "paypal.com",
+      "inferred_cluster": "domain:paypal.com",
+      "cluster_reason": "All first-party PayPal help articles are conservatively grouped as one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-002",
+        "CS-003",
+        "CS-005",
+        "CS-007"
+      ]
+    },
+    {
+      "corpus_id": "CS-004",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/where-is-my-refund-help130",
+      "source_text_fingerprint_sha256": "354f779d30a2da5010e12fcb5359754d5101120ed2df8ad0e52233c1b9b0322a",
+      "brand_or_domain": "paypal.com",
+      "inferred_cluster": "domain:paypal.com",
+      "cluster_reason": "All first-party PayPal help articles are conservatively grouped as one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-002",
+        "CS-003",
+        "CS-005",
+        "CS-007"
+      ]
+    },
+    {
+      "corpus_id": "CS-006",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/where-is-my-refund-help130",
+      "source_text_fingerprint_sha256": "50f35511c023a1e88f906d1f2ae3d8a0ac48fb34be74586c64c2dd89438739b7",
+      "brand_or_domain": "paypal.com",
+      "inferred_cluster": "domain:paypal.com",
+      "cluster_reason": "All first-party PayPal help articles are conservatively grouped as one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-002",
+        "CS-003",
+        "CS-005",
+        "CS-007"
+      ]
+    },
+    {
+      "corpus_id": "CS-008",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/can-i-cancel-a-withdrawal-from-my-paypal-account-help494",
+      "source_text_fingerprint_sha256": "c91bf5562e77d1f92cf281868d6f7cd19160a4f36c9a6ec56f39759bd20e94f9",
+      "brand_or_domain": "paypal.com",
+      "inferred_cluster": "domain:paypal.com",
+      "cluster_reason": "All first-party PayPal help articles are conservatively grouped as one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-002",
+        "CS-003",
+        "CS-005",
+        "CS-007"
+      ]
+    },
+    {
+      "corpus_id": "CS-009",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/can-i-cancel-a-withdrawal-from-my-paypal-account-help494",
+      "source_text_fingerprint_sha256": "30b944bcf721d0ed17a092374122a6affa8fb6b9fb35c1d901a06b4afdd35955",
+      "brand_or_domain": "paypal.com",
+      "inferred_cluster": "domain:paypal.com",
+      "cluster_reason": "All first-party PayPal help articles are conservatively grouped as one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-002",
+        "CS-003",
+        "CS-005",
+        "CS-007"
+      ]
+    },
+    {
+      "corpus_id": "CS-010",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/why-is-the-payment-i-sent-pending-or-unclaimed-can-i-cancel-it-help111",
+      "source_text_fingerprint_sha256": "a4f6688ac4fa8478753c7d64cdbed854c70766f386975553443e4243f17469e2",
+      "brand_or_domain": "paypal.com",
+      "inferred_cluster": "domain:paypal.com",
+      "cluster_reason": "All first-party PayPal help articles are conservatively grouped as one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-002",
+        "CS-003",
+        "CS-005",
+        "CS-007"
+      ]
+    },
+    {
+      "corpus_id": "CS-011",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://www.paypal.com/us/cshelp/article/how-do-i-cancel-direct-deposit-help518",
+      "source_text_fingerprint_sha256": "b778fe1a0cdd24b981734209ae90ee72b97e9226e2efe9c8d82f9b71b9fce74b",
+      "brand_or_domain": "paypal.com",
+      "inferred_cluster": "domain:paypal.com",
+      "cluster_reason": "All first-party PayPal help articles are conservatively grouped as one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-002",
+        "CS-003",
+        "CS-005",
+        "CS-007"
+      ]
+    },
+    {
+      "corpus_id": "CS-012",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "source_text_fingerprint_sha256": "76e1b0cd9e2f616a68295db9aa9150212cb3ae2972f4bb577217f1df6c1f5a84",
+      "brand_or_domain": "docs.github.com",
+      "inferred_cluster": "domain:docs.github.com",
+      "cluster_reason": "First-party pages on the same brand/domain are one source family",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-013"
+      ]
+    },
+    {
+      "corpus_id": "CS-014",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification/blob/main/app.py#L29",
+      "source_text_fingerprint_sha256": "b0d0965a6af1c41e907c8917464e762b809cb2f172ee4080f585c1394890f417",
+      "brand_or_domain": "huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification",
+      "inferred_cluster": "huggingface:space:Jayanth-MKV/customer-support-intent-classification:file:app.py",
+      "cluster_reason": "Same Hugging Face Space file is one source family; line fragment is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-017"
+      ]
+    },
+    {
+      "corpus_id": "CS-015",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification/blob/main/app.py#L29",
+      "source_text_fingerprint_sha256": "d9b79abd4a7d264ca74228fdca207e627702bd42fbc156ea067e64dadc7b3f30",
+      "brand_or_domain": "huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification",
+      "inferred_cluster": "huggingface:space:Jayanth-MKV/customer-support-intent-classification:file:app.py",
+      "cluster_reason": "Same Hugging Face Space file is one source family; line fragment is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-017"
+      ]
+    },
+    {
+      "corpus_id": "CS-016",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification/blob/main/app.py#L29",
+      "source_text_fingerprint_sha256": "ce59ec1efe16bf016b3fa8118072d185c24acab9ae89620718dc22d58cfba6cf",
+      "brand_or_domain": "huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification",
+      "inferred_cluster": "huggingface:space:Jayanth-MKV/customer-support-intent-classification:file:app.py",
+      "cluster_reason": "Same Hugging Face Space file is one source family; line fragment is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-017"
+      ]
+    },
+    {
+      "corpus_id": "CS-018",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification/blob/main/app.py#L21",
+      "source_text_fingerprint_sha256": "a9b0ba47ca96799786a884d0b9a6b709dc39180e1e0af82f93e1b699e9748953",
+      "brand_or_domain": "huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification",
+      "inferred_cluster": "huggingface:space:Jayanth-MKV/customer-support-intent-classification:file:app.py",
+      "cluster_reason": "Same Hugging Face Space file is one source family; line fragment is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-017"
+      ]
+    },
+    {
+      "corpus_id": "CS-019",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_ref": "https://huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification/blob/main/app.py#L21",
+      "source_text_fingerprint_sha256": "7d5cc8199b9810541e3ca23aabcb97f99a1f4fb06c55f1bb99c8bdab0697da0c",
+      "brand_or_domain": "huggingface.co/spaces/Jayanth-MKV/customer-support-intent-classification",
+      "inferred_cluster": "huggingface:space:Jayanth-MKV/customer-support-intent-classification:file:app.py",
+      "cluster_reason": "Same Hugging Face Space file is one source family; line fragment is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "CS-017"
+      ]
+    },
+    {
+      "corpus_id": "UI-001",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-003",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "1509f561f2416598629b886ad7d3c05a7e221e4e0675c84bbff4ee6d9e03913d",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-005",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "3a69f897298e727ee81cec46020a2433330da23414dd406a7d1d083383912724",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-006",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "b9183e6c629962e51bdd3b66c36c8be30da5c1a370faf9709e657ac3a71c229c",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-007",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "6152e6b049f523b1387ac57d74996b34021e78cf3b33012cdee1c2446e3c859e",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-008",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "238de0cf167e11bdd69fd632386c5b2ee26f704c84a6cce56da5bc06975404ca",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-010",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "7341243b5b0181f1696a98eed836221c179b03b521a20b47efa1a809b64a523f",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-011",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "32697345a70bcf8ad92df11a5633c307ff0632c7d78319126059f148ce93e107",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-013",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "99aa0c929ed0ae8b8f2978f619a08fd37b92430897ca528a5621d3df90f49d1c",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-014",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "1b14ad836ea56d6430dea32c0495e46b2f0fa7ff6ba907d05c3a6d36ba975ff6",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-015",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "f7b515750b9c5381c3967a694c78d71145221df05bb006a3ca3c34eac31b1984",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-016",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "b1e0c30e6a4f9fa205379e71b6c028fb0e8bf52206e5dc8e0a1558b1c11b4286",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-017",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "3454a43b176f689142466a79a1e1ecdc6326ffb72673a82b3216c7d553d39d72",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-018",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "faec3ae4db354ffec82e18712857d8e42fbd046e845ce1b5e7616daeeae69ad3",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-019",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "d54f7d124c7d588ed6ce5866b915d4d49d3cd6f111f34f2b29f298c531dfca56",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-020",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "5a23444828db654a0eaef5f81aabe79432871f43f73ea888279b3ee212f98a7b",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-021",
+      "content_type": "UI",
+      "source_ref": "https://github.com/signalapp/Signal-Android/blob/main/app/src/main/res/values/strings.xml",
+      "source_text_fingerprint_sha256": "5ad793ae11f37604ab34ecd5cd78926b640cbbd64815fd21851afeebf73ab5b9",
+      "brand_or_domain": "github.com/signalapp/Signal-Android",
+      "inferred_cluster": "github:signalapp/Signal-Android:file:app/src/main/res/values/strings.xml",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-002",
+        "UI-004",
+        "UI-009",
+        "UI-012"
+      ]
+    },
+    {
+      "corpus_id": "UI-022",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "72dfa93063f1c2da2091938e1827707c63a42a850c1f9add978f8280d27ad8b4",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-023",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "de5f60a274a60b2bfc7bac1c22944697e8681d0b3c33bce022e843d4c67a4fdf",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-024",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "25037fa8d81e2a70d4228caaca174f94e0d1a50d323c4b0e2ecda004424d0f48",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-025",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "07182b27e20cbcf14238da9817be099ac25b8755fdd0a4e6d11c06d3163cdfba",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-026",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "5949d12e105a4d5ea8665efc645b23d9a6c77de8ebad8e336d51256a572bffd1",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-027",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "7794a58c42c3a5abd3b2262ab60cb53f3ffb989720816a0964fd2e3a82d23e5b",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-028",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "cebc2e15a08c1907ee5ec3902ac2ff9f5465d166f7028e19277393e10961f108",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-029",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "5a33fe07987cada191d59e2cb82c8bead3141fd96c03193074fc3a60e89705fe",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-031",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "587f122fe060bf820b85c5088e4509881f399884c16e7316d35ece0d9531eb30",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-032",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "53620a361066475b41346580cf8a54a09e7a8dcd2e1873a0a1edf0370fc51c22",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-033",
+      "content_type": "UI",
+      "source_ref": "https://github.com/jitsi/jitsi-meet/blob/master/lang/main.json",
+      "source_text_fingerprint_sha256": "7facb95cde13eed92b2cf52c548848187d7fb933cedd8809061038e2eecd662a",
+      "brand_or_domain": "github.com/jitsi/jitsi-meet",
+      "inferred_cluster": "github:jitsi/jitsi-meet:file:lang/main.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-030"
+      ]
+    },
+    {
+      "corpus_id": "UI-034",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "04df46893b1550d78855e884749f3add0556f61adc3c9436bb715702ebdaad6f",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-035",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "a727198d13fb6df7f1cf2f11a5f9b52fd1c03a8339effc15b9e41f5ef727f631",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-036",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "83009053197ff862b5c11ba40ca87eecf6caa75d854c721743a77bdf83db87a1",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-037",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "f34c15e519638f7010b076052921590168b00cf06396b20c30f80b245b4b04e6",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-039",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "d4b1ea5708dd532930a85188b45aff6f0a3ed458500c7577e0127a538eb0d100",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-040",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "be176b0015c424b78e9f343f8bc3014a7a701cc2eb9000b6acbc04d67dbecb8f",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-041",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "0e769600933790607b2a13b33ddfade0fa17810eb62c3b28ee23e59516516491",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-042",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "74a883a037bc227f91891ab654a753d3a99f31ab06ae5b5d2b6e594a692b41f8",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-043",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "d696a35bdd1883da07a8d6c41bb7a3153381b23aa197629ee273479a6eaa5a9c",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    },
+    {
+      "corpus_id": "UI-044",
+      "content_type": "UI",
+      "source_ref": "https://github.com/home-assistant/frontend/blob/dev/src/translations/en.json",
+      "source_text_fingerprint_sha256": "8f6fb4eb7f42c0e245e29e63f5b82cc3ba19852681d1ed9aed291f59cf75ec0e",
+      "brand_or_domain": "github.com/home-assistant/frontend",
+      "inferred_cluster": "github:home-assistant/frontend:file:src/translations/en.json",
+      "cluster_reason": "Same repository file is one source family; branch name is ignored",
+      "exclusion_status": "ELIGIBLE",
+      "cluster_review_status": "CLEAR",
+      "cluster_contains_excluded_source_ids": [
+        "UI-038"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "artifact_id": "evaluation_evidence_snapshots_v1",
+  "status": "FROZEN",
+  "frozen_on": "2026-08-16",
+  "purpose": "Shared controlled evidence resources for future paired B/C evaluation. This materializes exactly the currently runnable ControlledEvidenceTools default: three empty stores. No evidence was added.",
+  "snapshot_id": "day2_evidence_resources_v1_empty",
+  "resources": {
+    "official_docs": {"snapshot_id": "official_docs_v1_empty", "candidates": [], "canonical_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"},
+    "glossary": {"snapshot_id": "glossary_v1_empty", "candidates": [], "canonical_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"},
+    "validated_memory": {"snapshot_id": "validated_memory_v1_empty", "candidates": [], "canonical_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}
+  },
+  "guardrails": ["Only OFFICIAL_DOCS candidates may appear in official_docs.", "Only GLOSSARY candidates may appear in glossary.", "Only CASE_MEMORY candidates with validation_status HUMAN_VALIDATED may appear in validated_memory.", "This snapshot is read-only and contains no Human GT or Holdout material."],
+  "snapshot_sha256_excluding_self": "0536523ec195c5a5903430a138e6a22fbb6952ef6ae5d779bb648b82ae6b5544"
+}

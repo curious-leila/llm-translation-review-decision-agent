@@ -1,0 +1,36 @@
+{
+  "manifest_id": "day1_engineering_real_cases_v1",
+  "run_mode": "DAY1_ENGINEERING_ONLY",
+  "engineering_only": true,
+  "exclude_from_development": true,
+  "exclude_from_holdout": true,
+  "cases": [
+    {
+      "sequence_number": 1,
+      "corpus_id": "MKT-005",
+      "content_type": "MARKETING",
+      "source_text": "A place to make beautiful emails. Describe it, and Flodesk Studio designs a beautifully on-brand email in seconds. Built by top designers, accelerated by AI, finished by you.",
+      "translation_text": "一个轻松制作精美邮件的地方。只需描述你的需求，Flodesk Studio 就能在几秒钟内设计出符合品牌风格的精美邮件。由顶尖设计师打造，AI 加速创作，最后由你完成。",
+      "brand_or_domain": "Flodesk Studio / email marketing",
+      "context_notes": "Marketing copy for an AI-assisted email design product."
+    },
+    {
+      "sequence_number": 2,
+      "corpus_id": "UI-038",
+      "content_type": "UI",
+      "source_text": "Custom bypass",
+      "translation_text": "自定义旁路",
+      "brand_or_domain": "Home Assistant / home security alarm system",
+      "context_notes": "Security/alarm panel UI action label."
+    },
+    {
+      "sequence_number": 3,
+      "corpus_id": "CS-007",
+      "content_type": "CUSTOMER_SUPPORT",
+      "source_text": "ATMs must display the Mastercard, Cirrus®, Pulse® or MoneyPass® acceptance marks. Up to $400 USD daily withdrawal limit applies. Transactions at non-MoneyPass ATMs have a $2.50 ATM Domestic and International Withdrawal Fee.",
+      "translation_text": "ATM 必须显示 Mastercard、Cirrus®、Pulse® 或 MoneyPass® 的受理标志。每日取款限额为 400 美元。在非 MoneyPass ATM 进行交易时，将收取 2.50 美元的 ATM 境内及国际取款手续费。",
+      "brand_or_domain": "PayPal / payments / ATM withdrawals",
+      "context_notes": "Customer-support copy describing ATM acceptance networks, withdrawal limits and fees."
+    }
+  ]
+}

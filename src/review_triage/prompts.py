@@ -499,3 +499,15 @@ class ReviewPromptRegistry:
             system_prompt=system_prompt,
             user_prompt=user_prompt,
         )
+
+
+# Compatibility names used by the earlier Project 2/3 evaluation notebooks and
+# regression suites.  The implementation was renamed when the repository was
+# consolidated, but external experiment artifacts still import the historical
+# public API.  Keep one canonical registry and expose aliases rather than
+# duplicating prompt metadata that could drift.
+Project2PromptLoader = EvaluatorPromptLoader
+Project3PromptRegistry = ReviewPromptRegistry
+PROJECT3_PROMPT_PATH_BY_VERSION = REVIEW_PROMPT_PATH_BY_VERSION
+PROJECT3_PROMPT_HASH_BY_VERSION = REVIEW_PROMPT_HASH_BY_VERSION
+PROJECT3_PROMPT_PLACEHOLDER_BY_VERSION = REVIEW_PROMPT_PLACEHOLDER_BY_VERSION

@@ -4,7 +4,8 @@
 
 ![Portfolio Project](https://img.shields.io/badge/Portfolio-AI%20Product-d24b36)
 ![Role](https://img.shields.io/badge/Role-AI%20Product%20Manager-111827)
-![Status](https://img.shields.io/badge/Status-Prototype-1f8f6a)
+![Status](https://img.shields.io/badge/Status-Verified%20Prototype-1f8f6a)
+[![Quality Gate](https://github.com/curious-leila/llm-translation-review-decision-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/curious-leila/llm-translation-review-decision-agent/actions/workflows/ci.yml)
 
 **[在线体验](https://curious-leila.github.io/llm-translation-review-decision-agent/)** · **[查看源码](https://github.com/curious-leila/llm-translation-review-decision-agent)**
 
@@ -19,6 +20,8 @@
 本项目把单个译文封装为 Review Case（原文 + 译文 + 场景信息），通过风险分诊、受控证据查证和可靠性策略，输出三条路径：自动通过、抽样复核、人工复核。
 
 Review Agent 要回答的问题不是"模型审校得准不准"，而是：**在尽可能控制译文风险的前提下，能安全地授予模型多大自主权，从而把人工复核成本降到多低。**
+
+你可以在 Demo 中直接切换四条冻结真实运行，查看 Agent 为什么查证、用了什么工具、哪些候选被拒绝、何时安全弃权，并导出一份完整的 JSON 决策凭证。在线模型不可用时，页面不会伪造结论。
 
 ### 项目信息
 
@@ -75,6 +78,7 @@ Review Agent 要回答的问题不是"模型审校得准不准"，而是：**在
 | 证据充分性  | 证据够不够覆盖当前问题   | 确定性规则              |
 | 停止规则   | 证据充分后谁决定停止    | 规则接管               |
 | 最终路由   | 自动通过、抽样还是人工   | 可靠性策略              |
+| 记忆写入   | 哪些经验可以被系统复用   | 仅限已落库的人审结果         |
 
 
 
@@ -194,6 +198,20 @@ flowchart LR
 - 证据加载带文件完整性校验，运行时事实与冻结版本逐字段一致
 - 检索不采用 OR、模糊匹配或子串投机规则
 
+### 受控记忆：学习，但不自我污染
+
+项目已经实现 `case_memory_v1`，它不是把每次模型输出都塞进向量库：
+
+- 只有已完成并落库的人审结果才有资格写入案例记忆；
+- `UNRESOLVED` 结果和缺少人工修订的案例不会进入可检索记忆；
+- 冻结评测集禁止写入，避免评测污染；
+- 重复案例会跳过，结论冲突会单独记录，保留追溯关系；
+- 运行轨迹会显示是否搜索并采用了经过验证的历史记忆。
+
+### 决策凭证与可观测性
+
+每次运行把风险、四维审校、工具调用、证据准入、可靠性授权、最终路由和原因码映射为版本化轨迹。Demo 可直接下载 `review-decision-receipt/v1` JSON；API 同时返回请求追踪 ID，并对异常采用 fail-closed 处理。
+
 ---
 
 
@@ -208,7 +226,7 @@ flowchart LR
 - 成功闭环可回放：UI-003 完整走通“外部证据需求 → 官方来源 HIT → 证据准入 → 充分性成立 → 术语复评 → AUTO_PASS”；
 - 失败路径可控：MKT-020 在证据不足时安全弃权并转入人工复核，未伪造成功结果；
 - Agent 停止规则有效：历史案例在证据充分后的工具调用由 4 次降至 1 次；
-- 工程验收通过：124 个自动化测试覆盖接口、证据包完整性、证据链、审校工作流与页面可读性。
+- 工程验收通过：232 项离线自动化测试覆盖接口、安全响应头、证据包完整性、证据链、受控记忆、基准评测、审校工作流与页面可读性；GitHub Actions 会在部署前阻断失败版本。
 当前结果证明决策机制按设计运行，但不代表生产效果或统计显著提升。
 
 如果进入真实用户测试阶段，我会重点观察：
@@ -232,6 +250,8 @@ flowchart LR
 - 基于前置人机双评实测，把模型能力评测结论转化为自主权边界，而非停留在准确率分数；
 - 将证据链拆为取证、判断、放行三层职责，真实失败均修复在对应层，未以放宽准入或模糊匹配换取表面成功；
 - 识别自由文本 Query 承担身份安全职责的结构性错误，落地术语锚定检索，把"查谁"交回确定性契约；
+- 设计人审后写入、冻结集隔离、重复跳过与冲突留痕的案例记忆，避免 Agent 从未验证输出中自我污染；
+- 将每次运行整理为可下载的决策凭证，并以 CI、请求追踪、证据包完整性校验与失败降级保证 Demo 可复现；
 - 独立完成从需求定义、产品决策、评测设计到工作流实现与 Demo 前后端的完整闭环；
 - 在自动化收益与质量风险之间做显式取舍，并以文档形式公开未达标项。
 
@@ -287,6 +307,7 @@ python -m unittest discover -s tests
 ```text
 .
 ├── README.md
+├── .github/workflows/ci.yml        # 回归测试与冻结证据包质量门
 ├── docs/
 │   ├── PRD.md                      # 产品需求文档
 │   └── evidence_layer_review.md    # 证据层设计复盘
@@ -312,8 +333,8 @@ python -m unittest discover -s tests
 
 ## 后续迭代方向
 
-- 接入会话记忆，支持跨轮审校上下文；
-- 建立真实用户评测集，跟踪安全自动放行率与错误自动放行率；
+- 在已有 Human-validated 案例记忆上增加可视化审批台与冲突处置流程；
+- 建立真实用户评测集，跟踪安全自动放行率、错误自动放行率与人工节省时长；
 - 支持更多语言方向与内容类型；
 - 将证据来源追溯升级为原始文件级存档。
 

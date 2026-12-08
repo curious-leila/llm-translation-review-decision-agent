@@ -1,0 +1,15 @@
+{
+  "artifact_id": "tool_availability_manifest_v2",
+  "status": "FROZEN_PRE_RUN_REPAIR",
+  "frozen_on": "2026-08-16",
+  "shared_evidence_environment_path": "artifacts/day2_gate_b/shared_evidence_environment_v2.json",
+  "shared_evidence_environment_sha256": "058d585d22801e93fd495119e6243c9643876fe4ec3f5376f90448d699b0a62f",
+  "resources": {
+    "official_docs": {"available": true, "reason": "Five first-party local documents are frozen in the shared environment."},
+    "glossary": {"available": false, "reason": "No trustworthy first-party glossary was admitted under the frozen acquisition rule."},
+    "validated_memory": {"available": false, "reason": "The validated-memory snapshot is intentionally empty; no current evaluation material may be admitted."}
+  },
+  "allowed_actions_for_b_and_c": ["SEARCH_OFFICIAL_DOCS"],
+  "unavailable_action_rule": "An unavailable action is absent from B's precomputed executable slots and is supplied as unavailable context to C; it is never invoked or counted as a logical tool call.",
+  "availability_sha256_excluding_self": "9544718ca765e7ea55933ce48c193ba4476d4622d2dc60ecc71eeeb57e578ee3"
+}

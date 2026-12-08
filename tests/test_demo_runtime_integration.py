@@ -368,7 +368,7 @@ class DemoStaticPresentationTests(unittest.TestCase):
         app = (self.static_root / "app.js").read_text(encoding="utf-8")
         styles = (self.static_root / "styles.css").read_text(encoding="utf-8")
 
-        self.assertIn("<title>面向大模型译文的审校决策Agent</title>", index)
+        self.assertIn("<title>Review Decision Agent｜AI 产品作品</title>", index)
         self.assertIn("Noto+Serif+SC", index)
         self.assertIn('--font-serif:"Noto Serif SC"', styles)
         self.assertNotRegex(styles, r"font-weight:(650|730|750|800|850)")
@@ -447,10 +447,9 @@ class DemoStaticPresentationTests(unittest.TestCase):
         self.assertNotIn('href="/assets/', index)
         self.assertNotIn('src="/assets/', index)
         self.assertNotIn('data-replay-url="/assets/', index)
-        self.assertIn(
-            'const API_BASE_URL = "https://llm-translation-review-decision-agent.onrender.com";',
-            app,
-        )
+        self.assertIn('["127.0.0.1", "localhost"].includes(window.location.hostname)', app)
+        self.assertIn('window.location.origin', app)
+        self.assertIn('"https://llm-translation-review-decision-agent.onrender.com"', app)
         self.assertIn('fetch(`${API_BASE_URL}/api/review`', app)
         self.assertNotIn('fetch("/api/review"', app)
         self.assertIn("snapshot?.result?.trajectory", app)
@@ -465,6 +464,14 @@ class DemoStaticPresentationTests(unittest.TestCase):
         self.assertIn(".hero-live-cta{display:grid", styles)
         self.assertIn("--control-shadow:", styles)
         self.assertIn(".nav-pill:hover{transform:translateY(-3px)", styles)
+        self.assertIn('id="control-plane"', index)
+        self.assertIn("只有已落库的人审结果才有资格写入案例记忆", index)
+        self.assertIn('id="receipt-dialog"', index)
+        self.assertIn('review-decision-receipt/v1', app)
+        self.assertIn('case_memory_v1', app)
+        self.assertIn('getDecisionReceipt', app)
+        self.assertIn('setText("#result-mode-badge", isLive ? "LIVE" : "FROZEN")', app)
+        self.assertIn('mode: "LIVE"', app)
 
     def test_verified_replays_expose_business_ids_without_mutating_case_ids(self) -> None:
         expected = {

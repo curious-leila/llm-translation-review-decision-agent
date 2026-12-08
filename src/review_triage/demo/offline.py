@@ -127,7 +127,7 @@ def create_offline_app():
 
     offline_llm = OfflineStructuredLLM()
     service = OfflineReviewProcessor(offline_llm)
-    offline_app = create_app(service_provider=lambda: service)
+    offline_app = create_app(service_provider=lambda: service, runtime_mode="offline")
     offline_app.state.offline_llm = offline_llm
     return offline_app
 

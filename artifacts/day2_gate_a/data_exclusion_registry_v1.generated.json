@@ -1,0 +1,81 @@
+{
+  "registry_id": "data_exclusion_registry_v1",
+  "status": "DAY2_PHASE0_COMPLETE",
+  "exclusion_policy": "PERMANENT",
+  "excluded_from": [
+    "DEVELOPMENT_SET",
+    "FROZEN_HOLDOUT",
+    "FINAL_PORTFOLIO_METRICS"
+  ],
+  "source_text_canonicalization": {
+    "canonicalization_id": "source_text_canonicalization_v1",
+    "ordered_steps": [
+      "Unicode normalize to NFC",
+      "Normalize CRLF and CR line endings to LF",
+      "Collapse each run of horizontal Unicode whitespace to one ASCII space while preserving line breaks",
+      "Trim leading and trailing Unicode whitespace from the complete source_text",
+      "Preserve case, punctuation, wording, and line-break structure",
+      "Encode as UTF-8 and compute lowercase SHA-256 hex"
+    ]
+  },
+  "admission_match_rule": "Reject at source level when corpus_id OR canonical source_text SHA-256 matches any registered exclusion. Translation-row-only filtering is forbidden.",
+  "cohorts": [
+    {
+      "cohort_id": "project2_pilot_180_source_cases",
+      "expected_source_case_count": 15,
+      "policy_source": "pilot_180",
+      "source_case_identifiers": [
+        "MKT-011",
+        "MKT-030",
+        "MKT-004",
+        "MKT-025",
+        "MKT-003",
+        "CS-002",
+        "CS-003",
+        "CS-017",
+        "CS-013",
+        "CS-005",
+        "UI-030",
+        "UI-009",
+        "UI-012",
+        "UI-004",
+        "UI-002"
+      ],
+      "source_text_fingerprints_sha256": {
+        "MKT-011": "6903b033be4949a289d34ca213bd0a325cf3a67b4cad0f82e54021c42f03b5ce",
+        "MKT-030": "5cb2aecabc83bfc62ee9c927686bfa4b5ce02e3db568c50cb8744d5ff8cfaf85",
+        "MKT-004": "71a70f9d675058b5501603f7f9cab97341462e6aa389f3e9a1b4efb9e9516da6",
+        "MKT-025": "26cec2ded3c91409af1c7c90d78653cef26bd8e88c9fa2db88ddc355a2721bfb",
+        "MKT-003": "13d7830499941a943230c976ea6739659c074b9d3e065eadb9dc811735b02e1e",
+        "CS-002": "26025fdf9bceafba9929a82dd21b9bac8806a63e836a9cecd8b4b0667a88969d",
+        "CS-003": "8a5d6e49410810ecf7ba0574bd5b08e2932dabe72918d926e2c87fa1089598fc",
+        "CS-017": "2fc99610191d01cfcd3d65ad1bd1473abc8f0f0a08cd2f82e0298536052bb74d",
+        "CS-013": "8ab2e7a85b437cce935155a91173af7bfb0e0d932563dbe5133e3169b77c8c97",
+        "CS-005": "e4e919d4d2bf833a490e78da62e9c2dbfdb74d88205351eb46cb9155578fc553",
+        "UI-030": "37ca3cfb5d8522c2e1abecd50bc7e484c47aa288dcb4b51b466a68264966b1f9",
+        "UI-009": "e7b105b2e55b8c4383d460a86bc5b65db83e6d1a8d840a67397604fabb58cd54",
+        "UI-012": "dcea87104036a2a77279898595b061f85e5435c7c77881ceb66b20a93e5ce54c",
+        "UI-004": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+        "UI-002": "4660a983366f710126b2dbf35dd89c7ea89eb7efdbe55b68dede11aa6aef705b"
+      },
+      "identifier_sync_status": "COMPLETE",
+      "admission_rule": "Reject by corpus_id or canonical source_text SHA-256 before any Development/Holdout assignment."
+    },
+    {
+      "cohort_id": "day1_engineering_real_cases_v1",
+      "manifest_hash_sha256": "35f9825b4c3de096802cb48e794478a05de7c356a6ddfb226ca79fceedb0fe1b",
+      "source_case_identifiers": [
+        "MKT-005",
+        "UI-038",
+        "CS-007"
+      ],
+      "source_text_fingerprints_sha256": {
+        "MKT-005": "61d7ad4ec59d6b90be34e0b16b8d27c709b0f6f9e425ab44671dd2f0c865d49b",
+        "UI-038": "e6fa6f7e7773d0be4d3cc024743a06c53b54401c0282107677d04b58a5e7f269",
+        "CS-007": "510cca07724f8a7630319fed5830e724b70ba33242510a63822a74dfa39512eb"
+      },
+      "identifier_sync_status": "COMPLETE",
+      "admission_rule": "Reject by corpus_id or canonical source_text SHA-256 before any Development/Holdout assignment."
+    }
+  ]
+}

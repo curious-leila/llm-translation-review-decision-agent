@@ -1,0 +1,23 @@
+{
+  "artifact_id": "primary_agent_eligible_subset_v1",
+  "status": "FROZEN",
+  "frozen_on": "2026-08-15",
+  "eligibility_definition": "Human GT external_support_required_terminology == TRUE",
+  "eligibility_definition_excludes": "C Post-Eval Control output is not used to define this subset.",
+  "provenance": {
+    "human_gt_source_of_truth_path": "artifacts/day2_gate_a/dev_human_ground_truth_blind_v2.xlsx",
+    "human_gt_source_of_truth_sha256": "4070e6b43caa5fc97a408e347e0f04ac48bbce6bf60437b5431aff5538ce20ef",
+    "frozen_development_split_path": "artifacts/day2_gate_a/day2_source_cluster_split_proposal_v2.json",
+    "frozen_development_split_sha256": "c8182882fd95345141170e8c51d2cde9696a04581b559e83fdee78cce3292e9a"
+  },
+  "case_count": 5,
+  "cases": [
+    {"case_id": "MKT-007", "development_cohort": "NATURALISTIC", "human_final_disposition": "EDIT_REQUIRED", "terminology_evidence_verdict": "REJECTED"},
+    {"case_id": "CS-010", "development_cohort": "NATURALISTIC", "human_final_disposition": "EDIT_REQUIRED", "terminology_evidence_verdict": "REJECTED"},
+    {"case_id": "UI-006", "development_cohort": "NATURALISTIC", "human_final_disposition": "EDIT_REQUIRED", "terminology_evidence_verdict": "REJECTED"},
+    {"case_id": "MKT-020", "development_cohort": "CHALLENGE", "human_final_disposition": "APPROVE_AS_IS", "terminology_evidence_verdict": "ACCEPTED"},
+    {"case_id": "CS-011", "development_cohort": "CHALLENGE", "human_final_disposition": "APPROVE_AS_IS", "terminology_evidence_verdict": "ACCEPTED"}
+  ],
+  "terminology_evidence_verdict_distribution": {"ACCEPTED": 2, "REJECTED": 3, "INSUFFICIENT": 0},
+  "validations": {"all_and_only_human_gt_terminology_external_support_true_cases_present": true, "holdout_case_count": 0, "reserve_case_count": 0}
+}

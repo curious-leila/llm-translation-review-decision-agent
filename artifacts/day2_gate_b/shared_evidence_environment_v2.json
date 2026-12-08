@@ -1,0 +1,35 @@
+{
+  "artifact_id": "shared_evidence_environment_v2",
+  "status": "FROZEN_PRE_RUN_REPAIR",
+  "frozen_on": "2026-08-16",
+  "purpose": "The only shared evidence environment for formal Day 2 B/C execution. It is local, read-only, deterministic, and contains no Human GT, candidate translations, Holdout material, or runtime network retrieval.",
+  "runtime_policy": {
+    "network_retrieval": "PROHIBITED",
+    "local_retrieval": "ControlledEvidenceTools deterministic local match against the frozen candidates below",
+    "availability_is_pre_run_static": true,
+    "unavailable_tool_behavior": "Unavailable stores are excluded from both B and C action spaces and never consume a logical tool call."
+  },
+  "component_artifacts": {
+    "official_docs": {"path": "artifacts/day2_gate_b/official_docs_snapshot_v2.json", "snapshot_sha256_excluding_self": "5b973fe06f6700473ef81f1e957348307ccbc26bd1a87dea2cc6bbc4cd7c47e5"},
+    "glossary": {"path": "artifacts/day2_gate_b/glossary_snapshot_v2.json", "snapshot_sha256_excluding_self": "af103227c69a7741ac1f6b864345a57c4f8fca2502e725ae0d65056b76e101c1"},
+    "validated_memory": {"path": "artifacts/day2_gate_b/validated_memory_snapshot_v2.json", "snapshot_sha256_excluding_self": "c290e2758cabb851c27d1869891c27f2314ed4058ecb15b00df747e9626be2c8"}
+  },
+  "resources": {
+    "official_docs": {
+      "snapshot_id": "official_docs_snapshot_v2",
+      "candidates": [
+        {"candidate_id": "official-doc-paypal-help111-v2", "term_candidate": "official document", "provenance": "OFFICIAL_DOCS", "source_ref": "https://www.paypal.com/us/cshelp/article/why-is-the-payment-i-sent-pending-or-unclaimed-can-i-cancel-it-help111", "content": "PayPal Help Center: Why is the payment I sent pending or unclaimed? Eligible payments can be canceled from the activity details. If a payment cannot be canceled, the recipient may need to issue a refund.", "claim_key": "PayPal Help Center HELP111", "claim_value": "first-party help article", "brand_or_domain": "paypal.com", "target_locale": "zh-CN", "is_official_source": true, "supports_normative_claim": true},
+        {"candidate_id": "official-doc-framer-home-v2", "term_candidate": "official document", "provenance": "OFFICIAL_DOCS", "source_ref": "https://www.framer.com/", "content": "Framer is a website builder. The first-party site presents publishing, design, localization, CMS, analytics, and site-building product information.", "claim_key": "Framer home page", "claim_value": "first-party product page", "brand_or_domain": "framer.com", "target_locale": "zh-CN", "is_official_source": true, "supports_normative_claim": true},
+        {"candidate_id": "official-doc-paypal-help518-v2", "term_candidate": "official document", "provenance": "OFFICIAL_DOCS", "source_ref": "https://www.paypal.com/us/cshelp/article/how-do-i-cancel-direct-deposit-help518", "content": "PayPal Help Center: How do I cancel Direct Deposit? Notify the payer. After processing, stopping Direct Deposit can take up to two pay cycles.", "claim_key": "PayPal Help Center HELP518", "claim_value": "first-party help article", "brand_or_domain": "paypal.com", "target_locale": "zh-CN", "is_official_source": true, "supports_normative_claim": true},
+        {"candidate_id": "official-doc-brooklinen-home-v2", "term_candidate": "official document", "provenance": "OFFICIAL_DOCS", "source_ref": "https://www.brooklinen.com/", "content": "Brooklinen's first-party home page presents bedding, bath, apparel, and product category information, including sheet and bedding collections.", "claim_key": "Brooklinen home page", "claim_value": "first-party product page", "brand_or_domain": "brooklinen.com", "target_locale": "zh-CN", "is_official_source": true, "supports_normative_claim": true},
+        {"candidate_id": "official-doc-ritual-omega3-v2", "term_candidate": "official document", "provenance": "OFFICIAL_DOCS", "source_ref": "https://ritual.com/products/omega-3-dha-epa", "content": "Ritual's first-party product page identifies Essential for Women Multivitamin + Omega-3 and describes omega-3 DHA and EPA product information.", "claim_key": "Ritual omega-3 product page", "claim_value": "first-party product page", "brand_or_domain": "ritual.com", "target_locale": "zh-CN", "is_official_source": true, "supports_normative_claim": true},
+        {"candidate_id": "official-doc-signal-android-zh-rCN-v2", "term_candidate": "official document", "provenance": "OFFICIAL_DOCS", "source_ref": "https://raw.githubusercontent.com/signalapp/Signal-Android/main/app/src/main/res/values-zh-rCN/strings.xml", "content": "<string name=\"yes\">是</string> <string name=\"no\">否</string> <string name=\"delete\">删除</string> <string name=\"please_wait\">请稍候…</string> <string name=\"save\">保存</string> <string name=\"AttachmentKeyboard_gallery\">相册</string> <string name=\"AttachmentKeyboard_file\">文件</string> <string name=\"AttachmentKeyboard_contact\">联系人</string> <string name=\"AttachmentKeyboard_location\">位置</string> <string name=\"AttachmentKeyboard_manage\">管理</string> <string name=\"AttachmentKeyboard_go_to_settings\">打开设置</string> <string name=\"AttachmentUploadJob_uploading_media\">上传媒体中…</string> <string name=\"AttachmentUploadJob_compressing_video_start\">压缩视频中…</string> <string name=\"CallQualitySheet__continue\">继续</string>", "claim_key": "Signal Android zh-rCN strings resource", "claim_value": "first-party repository resource", "brand_or_domain": "github.com/signalapp/Signal-Android", "target_locale": "zh-CN", "is_official_source": true, "supports_normative_claim": true}
+      ],
+      "canonical_sha256": "5a443a690d2b3c755bb9a8f8aad283e587bbe92f2cd396603859a86be4add985"
+    },
+    "glossary": {"snapshot_id": "glossary_snapshot_v2", "candidates": [], "canonical_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"},
+    "validated_memory": {"snapshot_id": "validated_memory_snapshot_v2", "candidates": [], "canonical_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"}
+  },
+  "guardrails": ["B and C load this same local environment.", "No runtime live web retrieval is permitted.", "Glossary and validated memory are empty and unavailable.", "No Human GT or candidate translation is present.", "The snapshot supports retrieval and provenance only; it is not a gold-answer map."],
+  "snapshot_sha256_excluding_self": "058d585d22801e93fd495119e6243c9643876fe4ec3f5376f90448d699b0a62f"
+}
