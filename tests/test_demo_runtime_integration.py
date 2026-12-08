@@ -478,6 +478,10 @@ class DemoStaticPresentationTests(unittest.TestCase):
         )
         self.assertIn('id="reliability-toggle"', index)
         self.assertIn('id="reliability-content"', index)
+        self.assertIn('class="reliability-caret"', index)
+        self.assertNotIn("reliability-chevron", app)
+        self.assertNotIn("reliability-chevron", styles)
+        self.assertNotIn("policy_cell.replace", app)
         self.assertIn("const reliabilityMatrix =", app)
         self.assertIn("reliabilityToggle.addEventListener", app)
 

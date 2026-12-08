@@ -303,7 +303,7 @@
           "kind": "FINAL_ROUTE",
           "status": "COMPLETE",
           "title_zh": "抽样复核",
-          "summary_zh": "LOCALE触发最严格路径，本案例进入抽样复核。",
+          "summary_zh": "本地化触发最严格路径，本案例进入抽样复核。",
           "fact_refs": [
             "final_route",
             "route_reason_codes"

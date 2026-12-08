@@ -60,9 +60,9 @@ class DemoTrajectoryCopyTest(unittest.TestCase):
         trajectory = build_review_agent_trajectory(result)
         steps = {step.step_id: step for step in trajectory.steps}
 
-        self.assertIn("Major（阻断级）", steps["risk-and-quality"].summary_zh)
+        self.assertIn("严重问题（阻断级）", steps["risk-and-quality"].summary_zh)
         self.assertIn(
-            "ACCURACY 为 Major（阻断级）问题",
+            "准确性为严重问题（阻断级）问题",
             steps["final-route"].summary_zh,
         )
         self.assertIn("人工复核", steps["final-route"].summary_zh)

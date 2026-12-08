@@ -34,6 +34,18 @@ VERIFICATION_LABELS_ZH: dict[VerificationRoute, str] = {
     VerificationRoute.SAMPLE_AUDIT: "抽检审计",
     VerificationRoute.HUMAN_VERIFY: "人工验证",
 }
+DIMENSION_LABELS_ZH: dict[Dimension, str] = {
+    Dimension.TERMINOLOGY: "术语",
+    Dimension.ACCURACY: "准确性",
+    Dimension.LOCALE: "本地化",
+    Dimension.AUDIENCE: "受众",
+}
+SEVERITY_LABELS_ZH: dict[str, str] = {
+    "Neutral": "无问题",
+    "Minor": "轻微问题",
+    "Major": "严重问题",
+    "Critical": "极严重问题",
+}
 
 
 class ReviewCaseDTO(StrictModel):
@@ -260,16 +272,17 @@ _BLOCKING_SEVERITIES = {"Major", "Critical"}
 
 
 def _severity_label_zh(severity: str) -> str:
+    label = SEVERITY_LABELS_ZH.get(severity, severity)
     if severity in _BLOCKING_SEVERITIES:
-        return f"{severity}（阻断级）"
-    return severity
+        return f"{label}（阻断级）"
+    return label
 
 
 def _quality_summary(dimensions: list[ReviewDimensionDTO]) -> str:
     if not dimensions:
         return "本轮没有可展示的四维审校结果。"
     issue_dimensions = [
-        f"{item.dimension.value}（{_severity_label_zh(item.severity)}）"
+        f"{DIMENSION_LABELS_ZH[item.dimension]}（{_severity_label_zh(item.severity)}）"
         for item in dimensions
         if item.severity != "Neutral"
     ]
@@ -299,22 +312,23 @@ def _route_summary(
     if route.code == FinalPolicyRoute.AUTO_PASS:
         return "四个维度均满足非阻断与自动信任条件，本案例自动通过。"
     if route.code == FinalPolicyRoute.SAMPLE_POOL and triggering:
-        return "、".join(item.value for item in triggering) + f"触发最严格路径，本案例进入{label}。"
+        return "、".join(DIMENSION_LABELS_ZH[item] for item in triggering) + f"触发最严格路径，本案例进入{label}。"
     if route.code == FinalPolicyRoute.HUMAN_REQUIRED and triggering:
         severity_by_dimension = {item.dimension: item.severity for item in dimensions}
         blocking = set(route.blocking_dimensions)
         reasons = []
         for dimension in triggering:
+            name = DIMENSION_LABELS_ZH[dimension]
             if dimension in blocking:
                 severity = severity_by_dimension.get(dimension)
                 if severity:
                     reasons.append(
-                        f"{dimension.value} 为 {severity}（阻断级）问题"
+                        f"{name}为{_severity_label_zh(severity)}问题"
                     )
                 else:
-                    reasons.append(f"{dimension.value} 为阻断级问题")
+                    reasons.append(f"{name}为阻断级问题")
             else:
-                reasons.append(f"{dimension.value}需人工验证")
+                reasons.append(f"{name}需人工验证")
         return "；".join(reasons) + f"，触发最严格路径，本案例进入{label}。"
     return f"后端既定路由规则将本案例送入{label}。"
 

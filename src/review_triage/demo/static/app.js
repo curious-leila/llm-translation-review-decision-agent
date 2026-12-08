@@ -276,7 +276,6 @@ function renderReliability(trajectory) {
     const row = make("div", "reliability-row");
     row.append(
       make("span", "", `${dimensionLabels[dimension.dimension] || dimension.dimension} · ${severity}`),
-      make("span", "", decision?.policy_cell ? decision.policy_cell.replace("×", " × ") : "策略格待确认"),
       make("strong", "", verificationLabels[decision?.verification_route] || "待确认"),
     );
     let why = "命中冻结策略的额外验证条件。";
