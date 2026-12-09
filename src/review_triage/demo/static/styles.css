@@ -207,7 +207,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .control-plane::after{position:absolute;bottom:-230px;left:-150px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,rgba(255,211,181,.28),rgba(255,211,181,0) 68%);content:"";z-index:-1}
 .section-intro{display:grid;max-width:1180px;gap:0;margin-bottom:38px}
 .section-intro h2{margin:0;font-family:var(--font-serif);font-size:clamp(34px,2.8vw,42px);font-weight:600;line-height:1.3;letter-spacing:-.04em;text-wrap:balance}
-.control-plane-title span{display:inline}
 .section-intro>p:last-child{max-width:760px;margin:12px 0 0;color:#5c7079;font-size:14px;line-height:1.8}
 .control-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .control-card{position:relative;display:grid;align-content:start;min-height:270px;padding:28px;border:1px solid var(--card-edge);border-radius:24px;background:radial-gradient(circle at 100% 0,var(--card-glow),transparent 12rem),linear-gradient(145deg,rgba(255,255,253,.98),var(--card-tint));background-position:100% 0,0 0;background-size:118% 118%,100% 100%;box-shadow:0 18px 38px rgba(44,79,78,.07),inset 0 1px 0 rgba(255,255,255,.98);overflow:hidden;transition:transform .36s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,border-color .3s ease}
@@ -364,7 +363,7 @@ input{min-height:44px;padding:8px 10px}
   .case-workspace-card{padding:6px;border-radius:16px}.case-switcher{gap:5px;padding-bottom:6px}.case-tab{border-radius:9px}
   .workspace-grid{display:block}.workspace-panel,.input-panel{min-height:0;border-right:0;border-bottom:1px solid var(--line)}.workspace-panel:last-child{border-bottom:0}.panel-body{max-height:none;overflow:visible}.panel-header{min-height:56px}.text-block p{font-size:13px}.trajectory-list{gap:3px}.route-card h4{font-size:24px}
   .reliability-row{grid-template-columns:minmax(52px,1fr) auto;gap:6px;font-size:9px}
-  .control-plane{margin-top:44px;padding:38px 16px 32px;border-radius:26px}.section-intro{margin-bottom:26px}.section-intro h2{font-size:27px;letter-spacing:-.03em}.section-intro .control-plane-title{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;font-size:clamp(18px,5vw,20px);line-height:1.45;letter-spacing:-.035em;text-wrap:auto}.control-plane-title span{display:block;white-space:nowrap}.control-grid{grid-template-columns:1fr}.control-card,.control-card:nth-child(2),.control-card:nth-child(3){min-height:0;margin-top:0}.control-card{padding:24px}
+  .control-plane{margin-top:44px;padding:38px 20px 32px;border-radius:26px}.section-intro{margin-bottom:26px}.section-intro h2{font-size:27px;letter-spacing:-.03em}.control-grid{grid-template-columns:1fr}.control-card,.control-card:nth-child(2),.control-card:nth-child(3){min-height:0;margin-top:0}.control-card{padding:24px}
   .why-strip{grid-template-columns:1fr;gap:22px;margin-top:36px;padding:28px 22px;border-radius:22px}.metric-grid{grid-template-columns:1fr}.metric-grid div{display:grid;grid-template-columns:110px 1fr;align-items:center;border:1px solid rgba(106,135,130,.18)}.metric-grid div:last-child{border-bottom:1px solid rgba(106,135,130,.18)}.metric-grid span{margin:0}.metric-boundary{grid-column:1}
   .site-footer{align-items:flex-start;gap:12px}.site-footer p{min-width:0}.site-footer p span{display:none}.footer-links{max-width:none;flex:0 0 auto}.site-footer a{text-align:right;white-space:nowrap}
   .dialog-shell{padding:18px}.dialog-header{gap:12px}.dialog-header h2{font-size:24px}#review-form{grid-template-columns:1fr}.field-wide{grid-column:1}.optional-grid{grid-template-columns:1fr}.submit-row,.receipt-actions{align-items:stretch;flex-direction:column}.primary-button{width:100%}.receipt-summary{grid-template-columns:1fr}.receipt-summary .receipt-wide{grid-column:1}
@@ -396,10 +395,6 @@ input{min-height:44px;padding:8px 10px}
 @media(max-width:460px){
   .hero h1{font-size:30px}.hero-subtitle{font-size:15px}.hero-proof{grid-template-columns:1fr 1fr}.hero-proof li{padding:11px 10px}.hero-proof strong{font-size:12px}.hero-proof span{font-size:10px}.dimension-strip{grid-template-columns:1fr 1fr}.dimension-strip span:nth-child(2){border-right:0}.dimension-strip span:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .dialog-header h2{font-size:22px}.dialog-close{min-width:52px;padding-inline:9px}
-}
-
-@media(max-width:350px){
-  .section-intro .control-plane-title{grid-template-columns:1fr;font-size:19px;gap:5px}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
