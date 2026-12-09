@@ -144,27 +144,9 @@ flowchart LR
 
 
 
-## 系统架构
+## 系统边界
 
-```mermaid
-flowchart LR
-    HR["HR / 用户"] --> UI["GitHub Pages 静态前端"]
-    UI --> STATIC["Landing / 产品说明 / Architecture"]
-    UI --> REP["冻结 Replay JSON"]
-    UI -- "仅主动提交 Live Review<br/>POST /api/review" --> API["Render FastAPI API"]
-    API --> W["LangGraph 审校工作流"]
-    W --> GATE["证据需求门控"]
-    GATE --> SEARCHER["证据查证器（模型自主循环）"]
-    SEARCHER --> RET["术语锚定检索"]
-    RET --> ADM["规范证据准入"]
-    ADM --> SUF["充分性判断"]
-    SUF --> N2A["证据增强复评"]
-    N2A --> POL["可靠性策略路由"]
-    POL --> OUT["AUTO_PASS / SAMPLE / HUMAN"]
-    API -. "异常" .-> HUMAN["人工复核兜底"]
-```
-
-公开 Demo 采用部署边界拆分：GitHub Pages 直接提供 Landing、产品说明、冻结案例回放和 Architecture，因此查看产品不依赖 Render；只有用户主动提交 Live Review 时，浏览器才请求 Render 上的 FastAPI / Agent 后端。FastAPI 仍保留静态资源服务能力，便于本地一条命令预览和兼容既有部署，但它不再是公开 Demo 首屏的必经链路。
+静态 Demo 由 GitHub Pages 提供案例回放；用户主动提交 Live Review 时，再调用后端 Agent 服务。
 
 ---
 
