@@ -35,11 +35,8 @@ jobs:
       - name: Run static frontend tests
         run: python -m unittest tests.test_demo_runtime_integration.DemoStaticPresentationTests -v
 
-  deploy:
+  upload:
     needs: quality
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -52,6 +49,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: src/review_triage/demo/static
+
+  deploy:
+    needs: upload
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
