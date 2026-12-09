@@ -304,6 +304,23 @@ def _reliability_summary(items: list[ReviewReliabilityDTO]) -> str:
     return " · ".join(parts) + "。"
 
 
+def _reliability_permission_summary(items: list[ReviewReliabilityDTO]) -> str:
+    clauses: list[str] = []
+    for route, suffix in (
+        (VerificationRoute.HUMAN_VERIFY, "需人工确认"),
+        (VerificationRoute.SAMPLE_AUDIT, "需抽样复核"),
+        (VerificationRoute.AUTO_TRUST, "可自动信任"),
+    ):
+        labels = [
+            DIMENSION_LABELS_ZH[item.dimension]
+            for item in items
+            if item.verification_route == route
+        ]
+        if labels:
+            clauses.append(f"{'、'.join(labels)}{suffix}")
+    return "；".join(clauses) + "。"
+
+
 def _route_summary(
     route: ReviewRouteDTO, dimensions: list[ReviewDimensionDTO]
 ) -> str:
@@ -312,7 +329,11 @@ def _route_summary(
     if route.code == FinalPolicyRoute.AUTO_PASS:
         return "四个维度均满足非阻断与自动信任条件，本案例自动通过。"
     if route.code == FinalPolicyRoute.SAMPLE_POOL and triggering:
-        return "、".join(DIMENSION_LABELS_ZH[item] for item in triggering) + f"触发最严格路径，本案例进入{label}。"
+        triggering_labels = "、".join(DIMENSION_LABELS_ZH[item] for item in triggering)
+        return (
+            f"{triggering_labels}维度需抽样复核，其余维度可自动信任；"
+            f"因此本案例进入{label}。"
+        )
     if route.code == FinalPolicyRoute.HUMAN_REQUIRED and triggering:
         severity_by_dimension = {item.dimension: item.severity for item in dimensions}
         blocking = set(route.blocking_dimensions)
@@ -479,13 +500,23 @@ def build_review_agent_trajectory(
             )
         )
     if result.reliability_decisions:
+        requires_human = (
+            result.final_route is not None
+            and result.final_route.code == FinalPolicyRoute.HUMAN_REQUIRED
+        )
         steps.append(
             ReviewTrajectoryStepDTO(
                 step_id="reliability",
                 kind="RELIABILITY",
                 status="COMPLETE",
-                title_zh="应用可靠性授权",
-                summary_zh=_reliability_summary(result.reliability_decisions),
+                title_zh=(
+                    "确认各维度可靠性" if requires_human else "应用可靠性授权"
+                ),
+                summary_zh=(
+                    _reliability_permission_summary(result.reliability_decisions)
+                    if requires_human
+                    else _reliability_summary(result.reliability_decisions)
+                ),
                 fact_refs=["reliability_decisions"],
             )
         )
@@ -496,7 +527,9 @@ def build_review_agent_trajectory(
             evidence_status == "INSUFFICIENT"
             and result.final_route.code == FinalPolicyRoute.HUMAN_REQUIRED
         ):
-            route_summary = "证据不足 · 安全弃权 → 人工复核。"
+            route_summary = (
+                "外部证据不足，系统安全弃权，停止自主判断并转交人工复核。"
+            )
         steps.append(
             ReviewTrajectoryStepDTO(
                 step_id="final-route",

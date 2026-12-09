@@ -31,6 +31,16 @@ const routeLabels = {
   SAMPLE_POOL: "抽样复核",
   HUMAN_REQUIRED: "人工复核",
 };
+const routeReasonLabels = {
+  ALL_DIMENSIONS_NON_BLOCKING_AUTO_TRUST: "四个维度均无阻断项，满足自动信任条件",
+  SHARED_BRANCH_FAILURE_FAIL_CLOSED: "审校流程异常，已安全转人工复核",
+  A_TECHNICAL_FAILURE_FAIL_CLOSED: "基线流程异常，已安全转人工复核",
+};
+const routeReasonSuffixLabels = {
+  HUMAN_VERIFY: "需要人工确认",
+  BLOCKING_SEVERITY: "存在阻断级问题",
+  SAMPLE_AUDIT: "触发抽样复核",
+};
 const riskLabels = { HIGH: "高", MEDIUM: "中", LOW: "低" };
 // Mirrors RELIABILITY_POLICY_EN_ZH_V1 in src/review_triage/policy.py.
 const reliabilityMatrix = {
@@ -203,7 +213,7 @@ function renderEvidence(trajectory) {
   routeCard.dataset.route = routeCode;
 
   const safeAbstain = evidence.status === "INSUFFICIENT" && routeCode === "HUMAN_REQUIRED";
-  setText("#route-title", safeAbstain ? "证据不足 · 安全弃权 → 人工复核" : routeLabels[routeCode] || "审校未完成");
+  setText("#route-title", safeAbstain ? "证据不足，转交人工复核" : routeLabels[routeCode] || "审校未完成");
   setText("#route-summary", finalRouteStep(trajectory)?.summary_zh || "本轮尚未生成最终处理路径。");
   setText("#evidence-status", evidence.status_label_zh);
 
@@ -343,13 +353,26 @@ function buildDecisionReceipt() {
   };
 }
 
+function localizeRouteReason(reasonCode) {
+  if (routeReasonLabels[reasonCode]) return routeReasonLabels[reasonCode];
+  const dimension = Object.keys(dimensionLabels).find((key) => reasonCode.startsWith(`${key}_`));
+  if (dimension) {
+    const suffix = reasonCode.slice(dimension.length + 1);
+    if (routeReasonSuffixLabels[suffix]) {
+      return `${dimensionLabels[dimension]}维度${routeReasonSuffixLabels[suffix]}`;
+    }
+  }
+  return "其他已记录的路由原因";
+}
+
 function openReceiptDialog() {
   const receipt = buildDecisionReceipt();
   setText("#receipt-id", receipt.receipt_id);
   setText("#receipt-route", receipt.final_route?.label_zh || "审校未完成");
   setText("#receipt-evidence", receipt.evidence?.status_label_zh || "暂无证据状态");
   setText("#receipt-contract", receipt.source_contract);
-  setText("#receipt-reasons", receipt.route_reason_codes?.join(" · ") || "暂无路由原因码");
+  const routeReasons = receipt.route_reason_codes?.map(localizeRouteReason) || [];
+  setText("#receipt-reasons", routeReasons.join("；") || "暂无路由原因");
   receiptStatus.textContent = "可下载完整 JSON，用于复盘、评测或问题追踪。";
   if (!receiptDialog.open) receiptDialog.showModal();
 }

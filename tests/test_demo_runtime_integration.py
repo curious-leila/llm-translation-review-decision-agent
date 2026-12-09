@@ -421,7 +421,7 @@ class DemoStaticPresentationTests(unittest.TestCase):
         self.assertNotIn('>方法与架构</a>', index)
         self.assertNotIn('>粘贴自己的译文</button>', index)
         self.assertIn("提交自己的译文", index)
-        self.assertIn("结果会在当前三栏工作台中展示", index)
+        self.assertIn("结果会在决策工作台中展示", index)
         self.assertIn("提交成功，Review Agent 正在分析", index)
         self.assertIn("本次审校已安全停止，未生成任何结论。", app)
         self.assertIn('form.setAttribute("aria-busy", String(submitting))', app)
@@ -444,6 +444,8 @@ class DemoStaticPresentationTests(unittest.TestCase):
         self.assertIn('data-display-case-id="MKT-005"', index)
         self.assertIn('data-display-case-id="UI-003"', index)
         self.assertIn('{ cache: "no-store" }', app)
+        self.assertIn('./app.js?v=decision-receipt-v3', index)
+        self.assertIn('./styles.css?v=visual-polish-v14', index)
         self.assertNotIn('href="/assets/', index)
         self.assertNotIn('src="/assets/', index)
         self.assertNotIn('data-replay-url="/assets/', index)
@@ -454,7 +456,7 @@ class DemoStaticPresentationTests(unittest.TestCase):
         self.assertNotIn('fetch("/api/review"', app)
         self.assertIn("snapshot?.result?.trajectory", app)
         self.assertIn("data?.trajectory", app)
-        self.assertIn("证据不足 · 安全弃权 → 人工复核", app)
+        self.assertIn("证据不足，转交人工复核", app)
         self.assertIn("ArrowRight", app)
         self.assertIn("aria-selected", app)
         self.assertIn('id="mobile-menu-toggle"', index)
@@ -505,6 +507,14 @@ class DemoStaticPresentationTests(unittest.TestCase):
             "mkt-005-safe-failure.json": ("INSUFFICIENT", "HUMAN_REQUIRED"),
             "ui-003-agent-success.json": ("SUFFICIENT", "AUTO_PASS"),
         }
+        expected_human_permissions = {
+            "mkt-020-evidence-validation.json": (
+                "术语、准确性需人工确认；本地化、受众可自动信任。"
+            ),
+            "mkt-005-safe-failure.json": (
+                "术语需人工确认；准确性、本地化、受众可自动信任。"
+            ),
+        }
         for filename, (evidence_status, route_code) in expected_outcomes.items():
             with self.subTest(filename=filename):
                 snapshot = json.loads(
@@ -551,8 +561,20 @@ class DemoStaticPresentationTests(unittest.TestCase):
                     )
                 if evidence_status == "INSUFFICIENT":
                     self.assertIn(
-                        "证据不足 · 安全弃权 → 人工复核。",
+                        "外部证据不足，系统安全弃权，停止自主判断并转交人工复核。",
                         [step["summary_zh"] for step in trajectory["steps"]],
+                    )
+                    reliability = next(
+                        step
+                        for step in trajectory["steps"]
+                        if step["step_id"] == "reliability"
+                    )
+                    self.assertEqual(
+                        reliability["title_zh"], "确认各维度可靠性"
+                    )
+                    self.assertEqual(
+                        reliability["summary_zh"],
+                        expected_human_permissions[filename],
                     )
 
     def test_trajectory_localizes_an_english_evidence_need_reason(self) -> None:

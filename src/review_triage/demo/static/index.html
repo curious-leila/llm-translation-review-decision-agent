@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="preload" href="./review-routing-hero-v2.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="./styles.css?v=visual-polish-v10">
+  <link rel="stylesheet" href="./styles.css?v=visual-polish-v14">
 </head>
 <body>
   <a class="skip-link" href="#workspace">跳到决策工作台</a>
@@ -183,7 +183,7 @@
     <section id="control-plane" class="control-plane shell" aria-labelledby="control-plane-heading">
       <header class="section-intro">
         <p class="eyebrow">AGENT CONTROL PLANE</p>
-        <h2 id="control-plane-heading">真正的 Agent 产品，不只展示答案，还要管理自主权。</h2>
+        <h2 id="control-plane-heading">取证有准入，放行有边界，入记忆需经人审，结论可追溯。</h2>
         <p>我把取证、判断、放行与学习拆成四个可审计的权限层，每一层都有明确的停止条件。</p>
       </header>
       <div class="control-grid">
@@ -237,7 +237,7 @@
         <div><p class="eyebrow">LIVE REVIEW</p><h2 id="live-review-heading">提交自己的译文</h2></div>
         <button class="dialog-close" type="button" data-close-live aria-label="关闭 Live Review">关闭</button>
       </header>
-      <p class="dialog-intro">提交后将调用在线 Review Agent 运行新审校，结果会在当前三栏工作台中展示；若连接失败，流程将安全停止，不生成伪结论。</p>
+      <p class="dialog-intro">提交后将调用在线 Review Agent 运行新审校，结果会在决策工作台中展示；若连接失败，流程将安全停止，不生成伪结论。</p>
       <form id="review-form" novalidate>
         <section id="review-progress" class="review-progress" role="status" aria-live="polite" aria-atomic="true" hidden>
           <span class="review-progress-spinner" aria-hidden="true"></span>
@@ -299,6 +299,6 @@
   </dialog>
 
   <noscript><p class="noscript">请启用 JavaScript 以切换四个冻结案例或运行在线审校。</p></noscript>
-  <script src="./app.js?v=decision-receipt-v1" defer></script>
+  <script src="./app.js?v=decision-receipt-v3" defer></script>
 </body>
 </html>

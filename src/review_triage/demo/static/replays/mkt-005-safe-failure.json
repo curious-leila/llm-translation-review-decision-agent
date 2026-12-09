@@ -453,8 +453,8 @@
           "step_id": "reliability",
           "kind": "RELIABILITY",
           "status": "COMPLETE",
-          "title_zh": "应用可靠性授权",
-          "summary_zh": "自动信任 3 项 · 抽样复核 0 项 · 人工确认 1 项。",
+          "title_zh": "确认各维度可靠性",
+          "summary_zh": "术语需人工确认；准确性、本地化、受众可自动信任。",
           "fact_refs": [
             "reliability_decisions"
           ]
@@ -464,7 +464,7 @@
           "kind": "FINAL_ROUTE",
           "status": "COMPLETE",
           "title_zh": "人工复核",
-          "summary_zh": "证据不足 · 安全弃权 → 人工复核。",
+          "summary_zh": "外部证据不足，系统安全弃权，停止自主判断并转交人工复核。",
           "fact_refs": [
             "final_route",
             "route_reason_codes"
