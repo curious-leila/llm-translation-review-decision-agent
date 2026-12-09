@@ -309,6 +309,10 @@ input{min-height:44px;padding:8px 10px}
   .hero-proof li:nth-child(2),.hero-proof li:nth-child(4){transform:translateY(8px)}
 }
 
+@media(min-width:1181px) and (hover:hover) and (pointer:fine){
+  .hero-proof li:nth-child(2):hover,.hero-proof li:nth-child(4):hover{transform:translateY(4px)}
+}
+
 @media(max-width:900px) and (min-height:501px){
   .hero{min-height:0;grid-template-columns:minmax(0,1fr) minmax(270px,.7fr);gap:20px;padding:36px 28px}
   .hero h1{font-size:38px}
