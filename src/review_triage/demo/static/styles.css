@@ -238,6 +238,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes hero-visual-in{from{opacity:0;transform:translateY(20px) rotate(1deg) scale(.98)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
 .hero-copy{animation:hero-copy-in .46s cubic-bezier(.2,.8,.2,1) both}
 .hero-live-cta{animation:hero-visual-in .52s .04s cubic-bezier(.2,.8,.2,1) both}
+/* Sections rise into place without overshooting or settling downward. */
+@keyframes scroll-pop-in{
+  from{opacity:0;transform:translate3d(0,52px,0) scale(.94)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+html.has-scroll-pop [data-scroll-pop]:not(.is-visible){opacity:0;transform:translate3d(0,52px,0) scale(.94)}
+html.has-scroll-pop [data-scroll-pop].is-visible{animation:scroll-pop-in .68s var(--pop-delay,0ms) cubic-bezier(.16,1,.3,1) backwards}
+.case-workspace-card{--pop-delay:80ms}
+.control-card:nth-child(2),.metric-grid>div:nth-child(2){--pop-delay:100ms}
+.control-card:nth-child(3),.metric-grid>div:nth-child(3){--pop-delay:200ms}
+.metric-boundary{--pop-delay:120ms}
 .metric-boundary{grid-column:1/-1;margin:0;color:#526a70;font-size:11px;line-height:1.55}
 .site-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px 0 30px}
 .site-footer p{display:grid;gap:3px;margin:0}.site-footer strong{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.07em}.site-footer span{color:#53666f;font-size:10px}
@@ -397,4 +408,4 @@ input{min-height:44px;padding:8px 10px}
   .dialog-header h2{font-size:22px}.dialog-close{min-width:52px;padding-inline:9px}
 }
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}html.has-scroll-pop [data-scroll-pop]{opacity:1!important;transform:none!important}}

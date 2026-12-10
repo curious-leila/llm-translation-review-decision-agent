@@ -553,3 +553,16 @@ window.__REVIEW_DEMO__ = {
 
 const defaultReplay = document.querySelector("[data-default-replay]");
 if (defaultReplay) loadReplay(defaultReplay);
+
+// Keep every section readable when motion is reduced or IntersectionObserver is unavailable.
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const scrollPopTargets = document.querySelectorAll("[data-scroll-pop]");
+  const scrollPopObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
+    }
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+
+  scrollPopTargets.forEach((target) => scrollPopObserver.observe(target));
+  document.documentElement.classList.add("has-scroll-pop");
+}

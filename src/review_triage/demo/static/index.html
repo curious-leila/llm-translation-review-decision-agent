@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="preload" href="./review-routing-hero-v2.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="./styles.css?v=visual-polish-v16">
+  <link rel="stylesheet" href="./styles.css?v=scroll-pop-v1">
 </head>
 <body>
   <a class="skip-link" href="#workspace">跳到决策工作台</a>
@@ -61,7 +61,7 @@
     </section>
 
     <section id="workspace" class="workbench shell" aria-labelledby="workspace-title">
-      <div class="workbench-heading">
+      <div class="workbench-heading" data-scroll-pop>
         <div>
           <p class="eyebrow">HOW THE AGENT WORKS</p>
           <h2 id="workspace-title">直接看 Agent 如何做出审校决策</h2>
@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <div class="case-workspace-card">
+      <div class="case-workspace-card" data-scroll-pop>
         <button id="mobile-case-picker" class="mobile-case-picker" type="button" aria-expanded="false" aria-controls="cases" data-active-case="1">
           <span class="mobile-case-current">
             <small>当前案例</small>
@@ -181,25 +181,25 @@
     </section>
 
     <section id="control-plane" class="control-plane shell" aria-labelledby="control-plane-heading">
-      <header class="section-intro">
+      <header class="section-intro" data-scroll-pop>
         <p class="eyebrow">AGENT CONTROL PLANE</p>
         <h2 id="control-plane-heading">取证有准入，放行有边界，写记忆需经人审，结论可追溯。</h2>
         <p>我把取证、判断、放行与学习拆成四个可审计的权限层，每一层都有明确的停止条件。</p>
       </header>
       <div class="control-grid">
-        <article class="control-card control-card-blue">
+        <article class="control-card control-card-blue" data-scroll-pop>
           <p class="control-index">01 · EVIDENCE FIREWALL</p>
           <h3>检索命中，不等于可信证据</h3>
           <p>候选必须同时通过来源资格、上下文相关性、规范性支持与充分性判断，模型不能自行放宽准入。</p>
           <span>受控工具 · 调用预算 · 确定性停止</span>
         </article>
-        <article class="control-card control-card-mint">
+        <article class="control-card control-card-mint" data-scroll-pop>
           <p class="control-index">02 · VALIDATED MEMORY</p>
           <h3>系统可以学习，但不能自我污染</h3>
           <p>只有已落库的人审结果才有资格写入案例记忆；未解决结论、冻结评测集、重复或冲突案例会被拦截或标记。</p>
           <span>Human validated · 去重 · 冲突追踪</span>
         </article>
-        <article class="control-card control-card-yellow">
+        <article class="control-card control-card-yellow" data-scroll-pop>
           <p class="control-index">03 · EVALS & RECEIPTS</p>
           <h3>每个结论都能回答“凭什么”</h3>
           <p>风险、四维审校、工具调用、证据准入、可靠性授权与最终路由被收进同一份可导出的决策凭证。</p>
@@ -209,17 +209,17 @@
     </section>
 
     <section class="why-strip shell" aria-labelledby="why-heading">
-      <div class="why-copy">
+      <div class="why-copy" data-scroll-pop>
         <p class="eyebrow">WHY REVIEW AGENT</p>
         <h2 id="why-heading">全人工成本高，统一自动判断又不可靠。</h2>
         <p>产品目标不是最大化自动化，而是给每条译文恰当的自动化权限。</p>
       </div>
       <div class="metric-grid" aria-label="三个前置评测指标">
-        <div><strong>180 次</strong><span>人机双评</span></div>
-        <div><strong>61%</strong><span>术语 × 高风险一致率</span></div>
-        <div><strong>28 / 180</strong><span>原评测策略进入人工复核</span></div>
+        <div data-scroll-pop><strong>180 次</strong><span>人机双评</span></div>
+        <div data-scroll-pop><strong>61%</strong><span>术语 × 高风险一致率</span></div>
+        <div data-scroll-pop><strong>28 / 180</strong><span>原评测策略进入人工复核</span></div>
       </div>
-      <p class="metric-boundary">前置评测用于形成冻结路由策略，不是当前 Agent 上线后的效果指标。</p>
+      <p class="metric-boundary" data-scroll-pop>前置评测用于形成冻结路由策略，不是当前 Agent 上线后的效果指标。</p>
     </section>
 
     <footer class="site-footer shell">
@@ -299,6 +299,6 @@
   </dialog>
 
   <noscript><p class="noscript">请启用 JavaScript 以切换四个冻结案例或运行在线审校。</p></noscript>
-  <script src="./app.js?v=decision-receipt-v3" defer></script>
+  <script src="./app.js?v=scroll-pop-v1" defer></script>
 </body>
 </html>
